@@ -3,6 +3,8 @@
 	- Domain-driven design
 	- https://docs.microsoft.com/en-us/dotnet/standard/modern-web-apps-azure-architecture/architectural-principles
 	- Onion architecture / clean architecture
+		- http://jeffreypalermo.com/blog/the-onion-architecture-part-1/
+		- https://8thlight.com/blog/uncle-bob/2012/08/13/the-clean-architecture.html
 	- Ideally, business rules and logic should reside in a separate project, which should not depend on other projects in the application.
 
 # SOLID principles, DRY
