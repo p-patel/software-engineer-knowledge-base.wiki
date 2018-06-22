@@ -1,4 +1,7 @@
-!- SOLID principles, DRY
+# Architecture & Design
+	- https://www.w3.org/DesignIssues/
+
+# SOLID principles, DRY
 	- Entity classes / business objects + utility/helper classes
 	- respository, services, presentation layer
 		- https://stackoverflow.com/questions/5015925/correct-use-of-repository-service-classes
@@ -8,13 +11,13 @@
 				- Your object graphs should be stateless, and runtime data should be passed through an existing object graph using method calls.
 				- https://dzone.com/articles/stateful-or-stateless-classes
 		- read 'Dependency Injection in .NET' by Mark Seemann 
-- Inversion of control framework
+# Inversion of control framework
 	- callbacks, events, dependency injection
-- DDD design principles
-!- Unit & integration testing, TDD/BDD
+# DDD design principles
+# Unit & integration testing, TDD/BDD
 	- https://codeutopia.net/blog/2015/03/01/unit-testing-tdd-and-bdd
-- The Joel test
-- Design patterns
+# The Joel test
+# Design patterns
 	- Creational
 		- ...
 	- Structural
@@ -22,13 +25,13 @@
 	- Behavioural
 		- ...
 	- Unit of Work
-- Code smells
-- Building reusable libraries/frameworks vs. an application
-- TDD
+# Code smells
+# Building reusable libraries/frameworks vs. an application
+# TDD
 	- read The Art of Unit Testing: with examples in C# by Roy Osherove
-- Agile methods
+# Agile methods
 	- agile games
-- Continuous integration
+# Continuous integration
 	- Bitbucket
 	- VS Team
 		- build
@@ -40,7 +43,7 @@
 		- release
 			- deploy docker image
 	- GitHub, Jenkins, Octopus Deploy, Packer, Terraform, Artifactory and Ansible, Puppet
-- Productivity & Quality
+# Productivity & Quality
 	- sublime text editor
 	- code snippets (in VS.NET and Atom)
 	- prettify
