@@ -1,5 +1,6 @@
 # Architecture & Design
 	- https://www.w3.org/DesignIssues/
+	- Ideally, business rules and logic should reside in a separate project, which should not depend on other projects in the application.
 
 # SOLID principles, DRY
 	- Entity classes / business objects + utility/helper classes
