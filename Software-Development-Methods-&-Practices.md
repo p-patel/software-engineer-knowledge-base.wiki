@@ -1,6 +1,7 @@
 # Architecture & Design
 	- https://www.w3.org/DesignIssues/
 	- Domain-driven design
+		- https://stackoverflow.com/questions/1222392/can-someone-explain-domain-driven-design-ddd-in-plain-english-please/1222488#1222488
 	- Service-oriented architecture
 	- https://docs.microsoft.com/en-us/dotnet/standard/modern-web-apps-azure-architecture/architectural-principles
 	- Onion architecture / clean architecture
