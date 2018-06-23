@@ -1,6 +1,7 @@
 # Architecture & Design
 	- https://www.w3.org/DesignIssues/
 	- Domain-driven design
+	- Service-oriented architecture
 	- https://docs.microsoft.com/en-us/dotnet/standard/modern-web-apps-azure-architecture/architectural-principles
 	- Onion architecture / clean architecture
 		- http://jeffreypalermo.com/blog/the-onion-architecture-part-1/
