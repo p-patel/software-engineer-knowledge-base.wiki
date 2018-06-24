@@ -6,5 +6,6 @@
 - tree
 	- heap
 - graph
+- stack
 
 # Big O, Little O Analysis
