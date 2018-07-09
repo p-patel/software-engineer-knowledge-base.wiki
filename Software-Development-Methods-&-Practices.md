@@ -45,6 +45,25 @@
 # Agile methods
 	- agile games
 # Continuous integration
+	- Git
+		- https://github.com/erlang/otp/wiki/Writing-good-commit-messages
+		- managing dependencies
+			- submodules
+				- complicates dev workflow e.g. pull request
+				- https://www.atlassian.com/blog/git/git-submodules-workflows-tips
+			- subtrees
+				- unchanged dev workflow
+				- https://gist.github.com/jorotenev/76787a53107e971a7c75bcfaee64cf15
+				- https://www.atlassian.com/blog/git/alternatives-to-git-submodule-git-subtree
+				- https://developer.atlassian.com/blog/2015/05/the-power-of-git-subtree/
+				- https://medium.engineering/how-we-modularized-mediums-ios-codebase-8f8f26965c76
+				- https://medium.com/@v/git-subtrees-a-tutorial-6ff568381844
+				- http://johnatten.com/2013/03/16/managing-nested-libraries-using-the-git-subtree-merge-workflow/
+					- https://makingsoftware.wordpress.com/2013/02/16/using-git-subtrees-for-repository-separation/
+
+			- nuget packages
+				- https://stackoverflow.com/questions/47826395/vsts-asp-net-build-with-project-dependencies-and-git-repositories
+				- https://docs.microsoft.com/en-us/nuget/quickstart/create-and-publish-a-package-using-visual-studio
 	- Bitbucket
 	- VS Team Services
 		- https://www.appliedis.com/video-build-a-devops-cicd-pipeline-in-under-an-hour-with-vsts/
