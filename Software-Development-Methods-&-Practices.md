@@ -47,10 +47,16 @@
 # Continuous integration
 	- Git
 		- https://github.com/erlang/otp/wiki/Writing-good-commit-messages
+		- pull requests
+			- https://www.atlassian.com/blog/git/written-unwritten-guide-pull-requests
 		- managing dependencies
+			- https://andrey.nering.com.br/2016/git-submodules-vs-subtrees/
 			- submodules
 				- complicates dev workflow e.g. pull request
+				- https://www.atlassian.com/blog/archives/git-submodules
+				- https://git-scm.com/book/en/v2/Git-Tools-Submodules
 				- https://www.atlassian.com/blog/git/git-submodules-workflows-tips
+				- https://codingkilledthecat.wordpress.com/2012/04/28/why-your-company-shouldnt-use-git-submodules/
 			- subtrees
 				- unchanged dev workflow
 				- https://gist.github.com/jorotenev/76787a53107e971a7c75bcfaee64cf15
