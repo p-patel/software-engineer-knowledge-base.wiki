@@ -70,6 +70,7 @@
 				- https://stackoverflow.com/questions/47826395/vsts-asp-net-build-with-project-dependencies-and-git-repositories
 				- https://docs.microsoft.com/en-us/nuget/quickstart/create-and-publish-a-package-using-visual-studio
 	- Bitbucket
+		- https://blogs.msdn.microsoft.com/dmx/2016/10/13/integrating-vsts-with-bitbucket/
 	- VS Team Services
 		- https://www.appliedis.com/video-build-a-devops-cicd-pipeline-in-under-an-hour-with-vsts/
 		- https://www.youtube.com/watch?v=U1yU0rt6ih0&index=3&list=PLl9PFwBth8dkUs1NYMaF_FGBlPPqeePBJ
