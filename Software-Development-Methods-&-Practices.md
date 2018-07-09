@@ -60,7 +60,6 @@
 				- https://medium.com/@v/git-subtrees-a-tutorial-6ff568381844
 				- http://johnatten.com/2013/03/16/managing-nested-libraries-using-the-git-subtree-merge-workflow/
 					- https://makingsoftware.wordpress.com/2013/02/16/using-git-subtrees-for-repository-separation/
-
 			- nuget packages
 				- https://stackoverflow.com/questions/47826395/vsts-asp-net-build-with-project-dependencies-and-git-repositories
 				- https://docs.microsoft.com/en-us/nuget/quickstart/create-and-publish-a-package-using-visual-studio
