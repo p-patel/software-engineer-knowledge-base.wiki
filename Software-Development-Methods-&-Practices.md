@@ -47,9 +47,11 @@
 # Continuous integration
 	- Bitbucket
 	- VS Team Services
+		- https://www.appliedis.com/video-build-a-devops-cicd-pipeline-in-under-an-hour-with-vsts/
 		- https://www.youtube.com/watch?v=U1yU0rt6ih0&index=3&list=PLl9PFwBth8dkUs1NYMaF_FGBlPPqeePBJ
 		- https://www.youtube.com/watch?v=jkZ4fp34TaI
 		- https://www.youtube.com/watch?v=znpUM1-z8VY
+
 		- build
 			- bower?
 			- sonarqube
