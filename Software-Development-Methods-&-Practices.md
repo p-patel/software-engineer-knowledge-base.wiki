@@ -42,6 +42,8 @@
 # Building reusable libraries/frameworks vs. an application
 # TDD
 	- read The Art of Unit Testing: with examples in C# by Roy Osherove
+	- Code coverage
+		- https://martinfowler.com/bliki/TestCoverage.html
 # Agile methods
 	- agile games
 # Continuous integration
