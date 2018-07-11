@@ -1,19 +1,3 @@
-# Architecture & Design
-	- https://www.w3.org/DesignIssues/
-	- Domain-driven design
-		- https://stackoverflow.com/questions/1222392/can-someone-explain-domain-driven-design-ddd-in-plain-english-please/1222488#1222488
-	- Service-oriented architecture
-	- https://docs.microsoft.com/en-us/dotnet/standard/modern-web-apps-azure-architecture/architectural-principles
-	- Onion architecture / clean architecture
-		- http://jeffreypalermo.com/blog/the-onion-architecture-part-1/
-		- https://8thlight.com/blog/uncle-bob/2012/08/13/the-clean-architecture.html
-		- https://github.com/ardalis/cleanarchitecture
-	- Microservices
-		- http://aka.ms/MicroservicesEbook
-	- Repository Pattern
-		- http://deviq.com/repository-pattern/
-	- Ideally, business rules and logic should reside in a separate project, which should not depend on other projects in the application.
-
 # SOLID principles, DRY
 	- Entity classes / business objects + utility/helper classes
 	- respository, services, presentation layer
