@@ -12,6 +12,7 @@
 ## Service-oriented architecture
 	- https://visualstudiomagazine.com/articles/2018/01/02/service-design-patterns.aspx
 		- Client app | (Facade Service / Mediator -> Services (single responsibility principle)) | BLL (manager classes) | DAL (repositories)
+
 	- https://social.msdn.microsoft.com/Forums/en-US/3ec68f3e-4948-4653-84b8-7b6f91f63c2d/service-layer-vs-business-layer?forum=architecturegeneral
 		- service layer responds to presentation tier use case requests
 		- service layer, business layer, manager classes
