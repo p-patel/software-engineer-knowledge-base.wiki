@@ -6,10 +6,10 @@
 
 - https://www.youtube.com/watch?v=dC9vdQkU-xI
 
-- N-tier architecture
+## N-tier architecture
 	- Presentation layer | Business Logic Layer (BLL) | Data Access Layer (DAL)
 
-- Service-oriented architecture
+## Service-oriented architecture
 	- https://visualstudiomagazine.com/articles/2018/01/02/service-design-patterns.aspx
 		- Client app | (Facade Service / Mediator -> Services (single responsibility principle)) | BLL (manager classes) | DAL (repositories)
 	- https://social.msdn.microsoft.com/Forums/en-US/3ec68f3e-4948-4653-84b8-7b6f91f63c2d/service-layer-vs-business-layer?forum=architecturegeneral
@@ -22,17 +22,17 @@
 
 - https://docs.microsoft.com/en-us/dotnet/standard/modern-web-apps-azure-architecture/architectural-principles
 
-- Onion architecture / clean architecture
+## Onion architecture / clean architecture
 	- http://jeffreypalermo.com/blog/the-onion-architecture-part-1/
 	- https://8thlight.com/blog/uncle-bob/2012/08/13/the-clean-architecture.html
 	- https://github.com/ardalis/cleanarchitecture
 
-- Domain-driven design
+## Domain-driven design
 	- https://stackoverflow.com/questions/1222392/can-someone-explain-domain-driven-design-ddd-in-plain-english-please/1222488#1222488
 
 # Design
 
-- Design Patterns
+## Design Patterns
 	- Where Creational patterns mostly describe a moment of time (the instant of creation), and Structural patterns describe a more or less static structure, Behavioral patterns describe a process or a flow
 
 	- mediator, facade, strategy
