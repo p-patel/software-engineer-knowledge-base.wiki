@@ -8,7 +8,7 @@
 				- Your object graphs should be stateless, and runtime data should be passed through an existing object graph using method calls.
 				- https://dzone.com/articles/stateful-or-stateless-classes
 		- read 'Dependency Injection in .NET' by Mark Seemann 
-# Inversion of control framework
+# Inversion of Control (IoC) framework
 	- callbacks, events, dependency injection
 # DDD design principles
 # Unit & integration testing, TDD/BDD
