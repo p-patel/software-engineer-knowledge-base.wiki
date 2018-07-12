@@ -1,1 +1,1 @@
-Vertical vs. Horizontal Scaling
+Approaches to Scaling - Vertical vs. Horizontal scaling
