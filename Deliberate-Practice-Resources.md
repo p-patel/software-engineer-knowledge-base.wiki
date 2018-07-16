@@ -1,6 +1,6 @@
 # Reading
-https://blog.codinghorror.com/
-http://highscalability.com
+- https://blog.codinghorror.com/
+- http://highscalability.com
 
 # Practice
-https://www.codewars.com
+- https://www.codewars.com
