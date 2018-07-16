@@ -17,9 +17,9 @@
 		- service layer responds to presentation tier use case requests
 		- service layer, business layer, manager classes
 
-	- Microservices
-		- http://aka.ms/MicroservicesEbook
-		- https://www.youtube.com/watch?v=CZ3wIuvmHeM
+## Microservices
+	- http://aka.ms/MicroservicesEbook
+	- https://www.youtube.com/watch?v=CZ3wIuvmHeM
 
 - https://docs.microsoft.com/en-us/dotnet/standard/modern-web-apps-azure-architecture/architectural-principles
 
@@ -32,6 +32,10 @@
 	- https://stackoverflow.com/questions/1222392/can-someone-explain-domain-driven-design-ddd-in-plain-english-please/1222488#1222488
 
 # Design
+
+- Entity classes / business objects + utility/helper classes
+- repositories, services, presentation layer
+	- https://stackoverflow.com/questions/5015925/correct-use-of-repository-service-classes
 
 ## Design Patterns
 	- Where Creational patterns mostly describe a moment of time (the instant of creation), and Structural patterns describe a more or less static structure, Behavioral patterns describe a process or a flow
