@@ -1,7 +1,8 @@
+- http://highscalability.com/
+
 # Scalable Distributed Systems
 - SOA is a common solution
 
-
 # Approaches to Scaling
 - Vertical vs. Horizontal scaling
-
+- http://mikehadlow.blogspot.com/2013/02/how-to-write-scalable-services.html
