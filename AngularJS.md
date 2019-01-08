@@ -1,9 +1,7 @@
-# AngularJS
-
-ANGULARJS FUNDAMENTALS
+# ANGULARJS FUNDAMENTALS
 https://app.pluralsight.com/library/courses/angularjs-fundamentals/table-of-contents
 
-ANGULAR CONTROLLERS & MARKUP
+# ANGULAR CONTROLLERS & MARKUP
 Demo: Controllers
 - add 'ng-app="eventsApp' attribute to html tag. indicates eventsApp is the module that runs this page
 
@@ -19,4 +17,6 @@ Demo: Controllers
 	
 Displaying Repeating Info
 - add 'ng-repeat="session in event.sessions"' directive to a html element
-  
+
+Demo Handling Events
+- add 'ng-click="upVoteSession"' directive
