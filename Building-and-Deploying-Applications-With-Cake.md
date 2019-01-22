@@ -22,4 +22,15 @@ Rake/Psake/Fake - extend existing languages with a domain-specific languages (DS
 - a tool that makes it easier to invoke external programs, passing parameters to them and gathering their results in a form that can be passed to other programs. Also want the too report and handle any errors from these tools in a consistent way so that you can make decisions from these results (a rich ecosystem of integrations of tools to build and deploy applications, making them available to build scripts)
 - tools are imported into build script as nuget packages from any nuget repository
 
-# Course Outline
+# Getting Started
+
+## How Cake Works
+- A Cake script is a C# program
+
+- The Cake Workflow:
+- invoke Cake executable with path to script to be run
+- Cake reads script, parses the script as a single string and feeds string into C# compiler "Roslyn", which runs it.  A Cake script can reference any C# assembly.  All Cake scripts reference at least Cake.Core.dll and Cake.Common.dll
+- instead of referencing assemblies directly, versions of nuget packages are referenced instead (Cake will download all packages on the first run)
+
+## Anatomy of a Cake Script
+
