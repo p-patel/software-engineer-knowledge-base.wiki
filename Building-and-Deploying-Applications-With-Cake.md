@@ -105,5 +105,19 @@ RunTarget(value);
   - for a stable build process, specify a fixed version of Cake (in tools\packages.config)
   - the default target and version of Roslyn can be customised in the bootstrapper script (.\build.ps)
 
+# Testing
+- run tests, measure test coverage (with Open Cover) and generate a report of the code coverage analysis
+
+## Preprocessor Directives
+- Aliases make it easy to interact with external command line programs
+- Bootstrapper is used to add any additional tools required by the build script (can add them to tools\packages.config or use preprocessor directives)
+- #tool and #load directives
+- #tool tells nuget to download a specific package and store in \tools directory (usually third-party tools we want to interact with)
+- e.g. #tool nuget:?package=Name&version=1.2.3 (each tool is downloaded to a subdirectory under \tools\)
+- can also use custom tools that are not from a nuget package (and there is no built-in Alias). register the tool using context.Tools.RegisterFile(@"C:\Some\Program.exe"); and use the tool in a Task using var path = Context.Tools.Resolve("Program.exe"); StartProcess(path);
+
+## Referencing Other Cake Scripts
+- Build process can be split across multiple Cake scripts using the #load directive
+- e.g. #load path/to/script.cake (can also reference nuget packages, Cake will reference all finds in the package with a .cake extension)  NuGet_Source can be used to source nuget packages from repositories other than nuget.org.
 
 
