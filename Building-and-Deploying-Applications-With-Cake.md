@@ -82,7 +82,7 @@ RunTarget(value);
 ### macOS
 - (to do...)
 
-### The Bootstrapper
+### The Bootstrapper (build.ps1)
 - downloads nuget and cake and runs our script
 - Cake is a command line tool (distributed as a nuget package), to get this the nuget command line tool needs to be downloaded (all this is the bootstrapper's job)
 - bootstrapper is a shell script (checks/downloads Nuget command line tool and Cake tool into Tools directory)
@@ -94,3 +94,13 @@ RunTarget(value);
 - The Bootstrapper requires network access (the first time it runs)
 - The Bootstrapper is a shell script can be customised
 
+### The Configuration
+- Cake has two main responsibilities - compiling C# scripts and downloading third-party tools referenced by the scripts (the scripts are run by Roslyn)
+- Cake can be configured by environment variables, arguments or the cake.config file
+- Configuration Settings:
+  - URLs: NuGet_Source, Roslyn_NuGetSource (can be network addresses or local directories)
+  - Paths: where to download and unpack packages that are downloaded - Paths_Tools, Paths_Addins, Paths_Modules
+- Modifying the Boostrapper (Windows)
+  - by default, if Cake is not found in the tools directory by the Bootstrapper it will download the latest stable version available.
+  - for a stable build process, specify a fixed version of Cake (in tools\packages.config)
+  - the default target and version of Roslyn can be customised in the bootstrapper script (.\build.ps)
