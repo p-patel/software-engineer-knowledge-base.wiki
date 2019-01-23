@@ -56,3 +56,41 @@ RunTarget(value);
 - Setup(CakeContext context => { // before the first task } ); / Teardown(CakeContext context => { // after the last task } );
 - TaskSetup(CakeContext context, CakeTask cakeTask => { // before each task } ); / TaskTeardown(CakeContext context, CakeTask cakeTask => { // after each task } );
 
+## The Context
+- a Cake script is a C# program that is compiled and run on the fly
+- The object model: ScriptHost (contains Context) -> Script
+- e.g. Context.Environment.WorkingDirectory / Context.Environment.GetEnvironmentVariables()["http_proxy"]
+- aliases are extension methods decorated with a specific Cake attribute - e.g. Verbose("some logging message") / EnvironmentVariable("http_proxy")
+
+## Demo: Compiling on Windows
+- Compiling an application using Cake
+- using MSBuild (windows) and .NET Core CLI tools (macOS)
+
+### Windows
+- use Cake extension for VS.NET to download the bootstrapper for PowerShell
+- run (empty) bootstrapper from Package Manager Console
+- create: Task("Build").Does(() => { DotNetBuild("src/Linker.sln",
+  settings => settings.SetConfiguration("Debug")
+  .WithTarget("Build"));
+  });
+- add: RunTarget("Build");
+- save and run .\build.ps1
+- create: Task("Restore").Does( () => { NuGetRestore("src/Linker.sln") } );
+- make Build task dependent on Restore task
+- define: var target = Argument("Target", "Build"); and update RunTarget(target)
+
+### macOS
+- (to do...)
+
+### The Bootstrapper
+- downloads nuget and cake and runs our script
+- Cake is a command line tool (distributed as a nuget package), to get this the nuget command line tool needs to be downloaded (all this is the bootstrapper's job)
+- bootstrapper is a shell script (checks/downloads Nuget command line tool and Cake tool into Tools directory)
+- bootstrapper translates parameters passed to it into the format expected by the Cake executable
+- bootstrapper parameters:
+  - Script, Target, Configuration, Verbosity, Mono, Experimental, DryRun
+  - can also provide values for any other parameters defined in the build script
+- Bootstrapper and Cake are separate entities (Cake is completely independent from the Bootstrapper and therefore using the Bootstrapper is optional, but is usually always used)
+- The Bootstrapper requires network access (the first time it runs)
+- The Bootstrapper is a shell script can be customised
+
