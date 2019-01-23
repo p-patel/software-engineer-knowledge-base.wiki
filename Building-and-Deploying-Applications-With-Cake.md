@@ -142,5 +142,6 @@ RunTarget(value);
 - use built-in Alias to invoke the tool as part of the Build task: OpenCover() (turn off XUnit2 shadow copying!)
 - add #tool nuget:?package=ReportGenerator&version=2.5.8 
 - create Task("Report-Coverage") and invoke ReportGenerator() Alias
-- create codeCoverageReportPath as an Argument so that report path can be changed depending on whether the build script is run locally or on a CI build server
+- create codeCoverageReportPath as an Argument so that report path can be changed depending on whether the build script is run locally or on a CI server
 - run .\build.ps1 -Target Report-Coverage
+- the generated report zip file can be published as an artefact in a CI server!
