@@ -120,4 +120,14 @@ RunTarget(value);
 - Build process can be split across multiple Cake scripts using the #load directive
 - e.g. #load path/to/script.cake (can also reference nuget packages, Cake will reference all finds in the package with a .cake extension)  NuGet_Source can be used to source nuget packages from repositories other than nuget.org.
 
+## Splitting A Script into Multiple Files
+- Create a .\build directory
+- Create .\build\paths.cake (contains paths the various files and directories needed by the build script) and define Paths static class with static FilePath/DirectoryPath properties
+- Note: At run-time Cake will merge the build script and all the files it references into a single string
+- FilePath and DirectoryPath types for file and directory paths (provide helper functions)
 
+## Running Tests On Windows
+- add #tool nuget:?package=xunit.runner.console&version=2.2.0
+- create Task("Test").IsDependentOn("Build").Does(() => { XUnit2($"**/bin/{configuration}/*Tests.dll") });
+- run ./build.ps1 -Target Test
+ 
