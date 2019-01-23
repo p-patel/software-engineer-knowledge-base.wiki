@@ -135,3 +135,12 @@ RunTarget(value);
 - running on macOS uses .NET Core
 - uses high level 'dotnet test' command (uses Test Adapter to specific test runner)
 
+## Reporting Code Coverage On Windows
+- a metric that us how much of our code is covered by tests (by LOC)
+- using OpenCover to measure (Windows) and ReportGenerator to report (Windows)
+- add #tool nuget:?package=OpenCover&version=4.6.519
+- use built-in Alias to invoke the tool as part of the Build task: OpenCover() (turn off XUnit2 shadow copying!)
+- add #tool nuget:?package=ReportGenerator&version=2.5.8 
+- create Task("Report-Coverage") and invoke ReportGenerator() Alias
+- create codeCoverageReportPath as an Argument so that report path can be changed depending on whether the build script is run locally or on a CI build server
+- run .\build.ps1 -Target Report-Coverage
