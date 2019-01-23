@@ -33,4 +33,26 @@ Rake/Psake/Fake - extend existing languages with a domain-specific languages (DS
 - instead of referencing assemblies directly, versions of nuget packages are referenced instead (Cake will download all packages on the first run)
 
 ## Anatomy of a Cake Script
+- a Task accomplishes one thing
+- a sample script:
+
+var value = Argument<string>("Name", "DefaultValue");
+
+Task("Name")
+    .IsDependentOn("AnotherName")
+    .IsDependentOn("YetAnotherName")
+    .Does(() => { //work });
+
+RunTarget(value);
+
+- Basic Aliases: Task, IsDependentOn, RunTarget, Argument
+
+## Aliases
+- .WithCriteria(...) //must evaluate to true for the associated Task to run
+- .ContinueOnError()
+- .ReportError(exception => { // error reporting });
+- .OnError(exception => { // error handling });
+- throw an exception to abort the script
+- Setup(CakeContext context => { // before the first task } ); / Teardown(CakeContext context => { // after the last task } );
+- TaskSetup(CakeContext context, CakeTask cakeTask => { // before each task } ); / TaskTeardown(CakeContext context, CakeTask cakeTask => { // after each task } );
 
