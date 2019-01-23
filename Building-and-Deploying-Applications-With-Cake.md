@@ -130,4 +130,8 @@ RunTarget(value);
 - add #tool nuget:?package=xunit.runner.console&version=2.2.0
 - create Task("Test").IsDependentOn("Build").Does(() => { XUnit2($"**/bin/{configuration}/*Tests.dll") });
 - run ./build.ps1 -Target Test
- 
+
+## Running Tests On macOS
+- running on macOS uses .NET Core
+- uses high level 'dotnet test' command (uses Test Adapter to specific test runner)
+
