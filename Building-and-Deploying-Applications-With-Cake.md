@@ -145,3 +145,17 @@ RunTarget(value);
 - create codeCoverageReportPath as an Argument so that report path can be changed depending on whether the build script is run locally or on a CI server
 - run .\build.ps1 -Target Report-Coverage
 - the generated report zip file can be published as an artefact in a CI server!
+
+# Versioning
+- Semantic Versioning (SemVer):
+  - guidelines for using versioning to communicate contents of a particular software version
+  - if SemVer is being adhered to, make this clear in software documentation
+- 3 components - major.minor.patch
+- HOW: only 1 component can be increased at a time all components to the right must be reset to 0
+- WHEN: 
+  - patch component: bug fixes in a way that is backwards-compatible
+  - minor component: new features that are backwards-compatible
+  - major component: any changes that are incompatible with previous releases
+- ADDITIONAL INFORMATION
+  - pre-release tags (appended to version number with a hyphen e.g. 2.0.0-alpha/2.0.0-beta/2.0.0-beta.1
+  - build metadata (same as pre-release tags but separated by a plus e.g. 2.0.0+debug
