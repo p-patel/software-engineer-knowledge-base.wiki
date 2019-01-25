@@ -157,5 +157,25 @@ RunTarget(value);
   - minor component: new features that are backwards-compatible
   - major component: any changes that are incompatible with previous releases
 - ADDITIONAL INFORMATION
-  - pre-release tags (appended to version number with a hyphen e.g. 2.0.0-alpha/2.0.0-beta/2.0.0-beta.1
-  - build metadata (same as pre-release tags but separated by a plus e.g. 2.0.0+debug
+  - pre-release tags (appended to version number with a hyphen) e.g. 2.0.0-alpha/2.0.0-beta/2.0.0-beta.1
+  - build metadata (same as pre-release tags but separated by a plus) e.g. 2.0.0+debug
+  - comparing version numbers - with a pre-release is lower than without, when two versions both have pre-release tags they are compare left-to-right (numbers numerically, letters based on ASCII sort ordering and when the rest of the tag is equal, the longest tag is the greater version
+
+## Versioning Based on History
+- derive a SemVer from the history of the source code, e.g.
+  - master branch commits denote patch component increments
+  - develop branch commits denote minor component increments
+- with these fixed rules it is possible to automate versioning as part of the build process
+
+## Demo: Assigning a Version on Windows
+- implement a version calculation algorithm for workflow
+- alternatively configure a third-party tool (GitVersion) to generate version numbers
+- GitVersion is configurable and integrates with many CI environments
+- GitVersion is configured in GitVersion.yml and increments version number using tagged commits in the repo
+- create Task("Version")
+  - var version = GitVersion(); (and use version.SemVer / version.NuGetVersion)
+  - use Version Number as the CI Build ID: if(!BuildSystem.IsLocal){  GetVersion(new GitVersionSettting{ OutputType = GitVesionOutput.BuildServer, UpdateAssemblyInfo = true }); }
+
+
+
+
