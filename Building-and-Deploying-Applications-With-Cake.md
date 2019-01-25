@@ -231,3 +231,17 @@ Task("Package-WebDeploy")
     );
   });
 ```
+
+# Deploying
+
+## Deployment Tools
+- Nuget -> Octopus Deploy
+- Web Deploy -> MS Web Deploy tool
+- Zip Archive -> uploading directly using CURL + Kudu
+
+## Extending Cake with Addins
+- Aliases link Cake to external tools
+- Aliases loaded from dlls
+- Addins are .NET assemblies that contain Aliases as public static method decorated with a particular Cake attribute
+- Addins can be referenced in Cake scripts in the same way as tools or other Cake scripts (by using the #addin pre-processor directive)
+- the only supported Addin package source is Nuget - e.g. `#addin nuget:?package=Name&version=1.2.3`
