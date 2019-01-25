@@ -176,5 +176,36 @@ RunTarget(value);
   - var version = GitVersion(); (and use version.SemVer / version.NuGetVersion)
   - use Version Number as the CI Build ID: if(!BuildSystem.IsLocal){  GetVersion(new GitVersionSettting{ OutputType = GitVesionOutput.BuildServer, UpdateAssemblyInfo = true }); }
 
+# Packaging
 
+## Package Formats
+- Nuget, Web Deploy / MSDeploy (for ASP.NET web apps inc. db migrations) and Zip Archive packages
+
+## Creating a NuGet package on Windows
+`var packageOutputPath = Argument<DirectoryPath>("PackageOutputPath", "packages");`
+
+`
+Task("Remove-Packages")
+  .Does(() => {
+  CleanDirectory(packageOutputPath)
+  });
+
+Task("Package-NuGet")
+  .IsDependentOn("Test")
+  .IsDependentOn("Version")
+  .IsDependentOn("Remove-Packages")
+  .Does(() =>
+  {
+    EnsureDirectoryExists(packageOutputPath);
+    NuGetPack(
+      Paths.WebNuspecFile,  //define this in path.cake
+      new NuGetPackSettings
+      {
+        Version = packageVersion,
+        OutputDirectory = packageOutputPath,
+        NoPackageAnalysis = true  //optional
+      }
+    );
+  });
+`
 
