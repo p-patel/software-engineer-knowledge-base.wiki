@@ -245,3 +245,14 @@ Task("Package-WebDeploy")
 - Addins are .NET assemblies that contain Aliases as public static method decorated with a particular Cake attribute
 - Addins can be referenced in Cake scripts in the same way as tools or other Cake scripts (by using the #addin pre-processor directive)
 - the only supported Addin package source is Nuget - e.g. `#addin nuget:?package=Name&version=1.2.3`
+- Cake will download addin from specified repository and save to a \Addins sub-directory of \Tools
+- All found assemblies will be loaded into Cake runtime and made available to the Cake script
+- Addins may require a command-line tool, external library or web api
+- Addins available - https://cakebuild.net/addins/
+
+## Demo: Overview of Octopus Deploy
+- Octopus Deploy manages - environments, environment settings, version numbers, packages, log etc.
+- Process - the steps to deploy the project
+- Project variables can be used to configure project specific details such as the SiteName which can be made to vary by Environment
+- Octopus Deploy operates as a package repository (Library section)
+  - Octopus Deploy maintains a link between packages and the releases in which they have been deployed and to which environment
