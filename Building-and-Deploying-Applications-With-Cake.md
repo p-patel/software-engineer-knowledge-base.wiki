@@ -198,7 +198,7 @@ Task("Package-NuGet")
   {
     EnsureDirectoryExists(packageOutputPath);
     NuGetPack(
-      Paths.WebNuspecFile,  //define this in path.cake
+      Paths.WebNuspecFile,  //define in paths.cake
       new NuGetPackSettings
       {
         Version = packageVersion,
@@ -213,3 +213,18 @@ Task("Package-NuGet")
 
 - uses the Web Publishing Pipeline (configuration for this can be seen in project Properties 'Package\Publish Web')
 - trigger packaging and deployment of a web project by running MSBuild.exe against a cs proj file using `MSBuild.exe Web.csproj /target:Package`
+```
+Task("Package-WebDeploy")
+  .IsDependentOn("Test")
+  .IsDependentOn("Version")
+  .IsDependentOn("Remove-Packages")
+  .Does(() =>
+  {
+    EnsureDirectoryExists(packageOutputPath);
+    MSBuild(
+    Paths.WebProjectFile,  // define in paths.cake
+    settings => settings.SetConfiguration(configuration)
+        .WithTarget("Package")
+    );
+  });
+```
