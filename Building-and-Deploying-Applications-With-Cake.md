@@ -184,8 +184,7 @@ RunTarget(value);
 ## Creating a NuGet package on Windows
 `var packageOutputPath = Argument<DirectoryPath>("PackageOutputPath", "packages");`
 
-`
-Task("Remove-Packages")
+`Task("Remove-Packages")
   .Does(() => {
   CleanDirectory(packageOutputPath)
   });
