@@ -221,10 +221,13 @@ Task("Package-WebDeploy")
   .Does(() =>
   {
     EnsureDirectoryExists(packageOutputPath);
+    packagePath = MakeAbsolute(packageOutputPath).CombineWithFilePath($"Linker.{packageVersion}.zip")
+
     MSBuild(
     Paths.WebProjectFile,  // define in paths.cake
     settings => settings.SetConfiguration(configuration)
         .WithTarget("Package")
+        .WithProperty("PackageLocation", packagePath.FullPath)
     );
   });
 ```
