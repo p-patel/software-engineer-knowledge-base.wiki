@@ -18,3 +18,6 @@
     - app talks to React Native packager which notifies it that there a new bundle to download and run.  React Native code downloads the new bundle and loads it into the JS engine (JavaScriptCore) where it is executed
     - JavaScriptCore loads up your component, calls render and builds up a tree of components.
     - Using a bridge the this talks to the native app which programmatically lays out a view using native components (iOS or Android)
+
+# Configuring Your Environment
+
