@@ -1,5 +1,5 @@
 - TDD 
-- Create Configuration class
+- Create Configuration reader class
 - Testing using action types and fluent syntax
 - Make a REST API call
 - Creete/update a WCF service
