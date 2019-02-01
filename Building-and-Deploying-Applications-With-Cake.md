@@ -297,3 +297,16 @@ Task("Deploy-OctopusDeploy")
 
 # Continuous Integration
 
+## CI vs CD
+- get source code from repo server, compile source code, run tests, assigning version number, creating a deployment package
+- process definition is usually stored in e.g. XML as part of the CI server.  Disadvantages are:
+1. can't be run outside of the server
+1. most CI's don't keep a journal of changes to the build process definition so changes cannot be tracked
+1. every server has it's way to define the build process so it cannot be easily moved to another CI server
+- a solution is to implement build process independently from the CI server.  CI server then simply runs the build process the same way as it is run locally and as the build process is just a file in the project it is version controlled
+- CI process can be extended with a further step which automates the deployment an environment - this is where CI evolves into CD
+- CD requires that software is always in a state where it can be deployed at a moment's notice and requires that the deployment process is automated and triggered by the push of a button
+- Continuous Delivery is distinct from Continuous Deployment (Continuous Deployment is where software is automatically deployed to production with every build)
+
+## Demo: Building and Deploying in TeamCity
+
