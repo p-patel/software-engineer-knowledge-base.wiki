@@ -251,8 +251,47 @@ Task("Package-WebDeploy")
 - Addins available - https://cakebuild.net/addins/
 
 ## Demo: Overview of Octopus Deploy
-- Octopus Deploy manages - environments, environment settings, version numbers, packages, log etc.
+- Octopus Deploy manages - environments, environment-specific settings, version numbers, packages, log etc.
 - Process - the steps to deploy the project
 - Project variables can be used to configure project specific details such as the SiteName which can be made to vary by Environment
 - Octopus Deploy operates as a package repository (Library section)
   - Octopus Deploy maintains a link between packages and the releases in which they have been deployed and to which environment
+
+## Demo: Deploying to Azure with Octopus Deploy on Windows
+- use `#tool nuget:?package=OctopusTools&version=4.21.0`
+- create deployment task
+```
+Task("Deploy-OctopusDeploy")
+  .IsDependentOn("Package-NuGet")
+  .Does(() => {
+    OctoPush(
+      Urls.OctopusServerUrl,  //define in build/urls.cake
+      EnvironmentVariable("OctopusApiKey"),
+      GetFiles($"{packageOutputPath}/*.nupkg"),
+      new OctopusPushSettings
+      {
+        ReplaceExisting = true  //for auto-overwriting package in Octopus Deploy during script testing, remove in Production!!!
+      }
+      );
+
+    OctoCreateRelease(  //combines 'Release' and 'Deployment' steps
+      "Linker",  //Octopus project name
+      new CreateReleaseSettigs
+      {
+        Server = Urls.OctopusServerUrl,
+        ApiKey = EnvironmentVariable("OctopusApiKey"),
+        ReleaseNumber = packageVersion,
+        DefaultPackageVersion = packageVersion,
+        DeployTo = "Test",        //instructs deployment to take place
+        WaitForDeployment = true  //waits for async deployment process result so it can be checked/reported
+      }
+    );
+  });
+```
+- run deployment Task:
+```
+> $env:OctopusApiKey = "123XYZ"
+> .\build.ps1 -Target Deploy-OctopusDeploy
+```
+- view deployment status and logs on Octopus Deploy Dashboard
+
