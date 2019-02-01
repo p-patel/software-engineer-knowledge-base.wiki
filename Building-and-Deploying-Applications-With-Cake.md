@@ -295,3 +295,5 @@ Task("Deploy-OctopusDeploy")
 ```
 - view deployment status and logs on Octopus Deploy Dashboard
 
+# Continuous Integration
+
