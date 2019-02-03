@@ -21,5 +21,5 @@
 
 # Configuring Your Environment
 
-Expo app on physical device
-Genymotion
+- Expo app on physical device
+- Genymotion
