@@ -64,4 +64,8 @@ https://app.pluralsight.com/player?course=angularjs-get-started&author=scott-all
 - alternatively use `ng-submit="search()"` on form element
 
 ## ng-repeat
-- 
+- `<tr ng-repeat="repo in repos"></tr>
+
+## Filters
+- use filters to format view data
+
