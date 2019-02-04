@@ -16,3 +16,38 @@ https://app.pluralsight.com/player?course=angularjs-get-started&author=scott-all
 - JavaScript as a functional language
 - Functions as abstractions (passing functions as parameters)
 - Functions to build modules
+- The IIFE (Immediatley-Invoked Function Expression) (avoids declaration of global variables)
+
+# Controllers
+
+## Controller Basics
+- A controller is responsible for building a model
+- 4 basic facts:
+  - ng-controller directive
+  - controller is a function that Angular invokes
+  - controller takes a $scope parameter
+  - attach model to $scope
+
+## The Capabilities
+- Controller focuses on scope, View focuses on HTML with directives (separation of concerns)
+- multiple controllers, complex objects, nested controllers
+
+## Calling HTTP
+- $http service to make http calls - GET, POST, PUT, DELETE...
+- ask for $http inside a controller
+- $http.get() always returns a promise. call then() method on the returned promise
+
+## Using $http
+- accessing the GitHub API
+- e.g. $http.get("https://api.github.com/users/p-patel").then(...);
+- pass second function parameter to .then() call to handle api call error condition
+
+## Controllers and Modules
+- Controllers usually live in modules (avoid global namespace)
+- `var app = angular.module("moduleName", []);`
+- register controllers in the module `app.controller("MainController", MainController)`
+- tell Angular to use your module with ng-app `<body ng-app="moduleName">`
+
+## Creating a Module
+- code example
+
