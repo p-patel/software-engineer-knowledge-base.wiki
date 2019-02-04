@@ -51,3 +51,17 @@ https://app.pluralsight.com/player?course=angularjs-get-started&author=scott-all
 ## Creating a Module
 - code example
 
+# Directives and Views
+
+## Introduction
+- Data binding directives - {{message}} - moves model data to view
+
+## ng-model
+- use attribute `ng-model="username"` to read data from view inputs into scope model
+
+## ng-click
+- add attribute `ng-click="search()"` to run function when button is clicked
+- alternatively use `ng-submit="search()"` on form element
+
+## ng-repeat
+- 
