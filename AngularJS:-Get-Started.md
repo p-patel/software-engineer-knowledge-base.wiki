@@ -70,3 +70,17 @@ https://app.pluralsight.com/player?course=angularjs-get-started&author=scott-all
 - use filters to format view data
 - basic format: `expression |filterName:parameter`
 - e.g. currency, date, filter, json, limitTo, lowercase/uppercase, number, orderBy
+- bind sort option with view input
+
+## ng-show and ng-hide
+- `ng-show="user"` - if this expression is truthy, element is displayed
+- ng-hide directive works in a similar way
+
+## ng-include
+- bring in html from another source (to breakdown html into components and reuse markup components)
+- `<div ng-include="'userdetails.html'" ng-show="user"></div>`
+
+## Directives!
+- over 50 directives in the core library inc mouse-related and key-press directives
+- can also create custom directives
+
