@@ -68,4 +68,5 @@ https://app.pluralsight.com/player?course=angularjs-get-started&author=scott-all
 
 ## Filters
 - use filters to format view data
-
+- basic format: `expression |filterName:parameter`
+- e.g. currency, date, filter, json, limitTo, lowercase/uppercase, number, orderBy
