@@ -84,3 +84,5 @@ https://app.pluralsight.com/player?course=angularjs-get-started&author=scott-all
 - over 50 directives in the core library inc mouse-related and key-press directives
 - can also create custom directives
 
+# Services
+
