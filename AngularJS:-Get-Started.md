@@ -86,3 +86,16 @@ https://app.pluralsight.com/player?course=angularjs-get-started&author=scott-all
 
 # Services
 
+# The Venn of Services
+- View consumes the model, directives are an intermediary
+- Controllers, models and directives can use services
+
+## Gamification
+- $timeout / $interval Angular services
+
+## Service Roles
+- Controller - relates to setting up the model
+- Use services from controllers, directives and other services
+
+## Using $log
+- 
