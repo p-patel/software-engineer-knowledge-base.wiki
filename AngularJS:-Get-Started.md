@@ -98,4 +98,14 @@ https://app.pluralsight.com/player?course=angularjs-get-started&author=scott-all
 - Use services from controllers, directives and other services
 
 ## Using $log
+- $log service can be used to add logging (to client console and server-side)
+
+## UI Services
+- UI services can be used to make changes to the View without touching the UI-related object directly from the Model
+- e.g $window, $browser, $location, $animate, $anchorScroll
+
+## Custom Services
+- motives for creating custom services: create reusable logic, create shared data (a service exists as a single instance), manage complexity
+
+## A GitHub Service
 - 
