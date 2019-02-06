@@ -115,3 +115,35 @@ var module = angular.module("githubViewer");
 module.factory("github", github);
 ```
 
+# Routing
+
+## What is Routing?
+- Routing based on URL, routing engine captures request, routing rules render a response
+
+## Routing With Angular
+- Depends on module: angular-route.js, configure rules into $routeProvider e.g.
+```
+$routeProvider.when("/main", {
+  templateUrl : "mainhtml",
+  controller: "MainController"
+})
+```
+- default.html becomes a layout view
+- ng-view directive specifies where within the layout view to insert the template for the route 
+
+## The Setup
+- add angular-route.js
+- add app.js - define the app module and configure routes:
+```
+app.config(function($routeProvider){
+  $routeProvider
+    .when("/main"), {
+      templateUrl: "main.html,
+      controller: "MainController"
+    })
+    .otherwise({redirectTo:"/main"});
+});
+```
+
+##The Fixup
+- create route, create template, create controller, have search navigate to new route
