@@ -145,5 +145,14 @@ app.config(function($routeProvider){
 });
 ```
 
-##The Fixup
+## The Fixup
 - create route, create template, create controller, have search navigate to new route
+- `.when("/user/:username")` where username is a querystring parameter
+- `$routeParams.username` - service provides access to querystring parameters
+- `$location.path("/user/" + username);` changes the client fragment to `#/user/<someuser>`
+- `<a href="#/main">Back to main</a> - another way to route
+
+## Your Challenge
+- add a page to display details, open issues and collaborators (with their gravitars) of a given user's repository
+- route: /repo/:username/:reponame, template: repo.html, controller: RepoController, update github service with new functionality
+- 
