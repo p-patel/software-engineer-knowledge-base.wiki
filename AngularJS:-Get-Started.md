@@ -108,4 +108,10 @@ https://app.pluralsight.com/player?course=angularjs-get-started&author=scott-all
 - motives for creating custom services: create reusable logic, create shared data (a service exists as a single instance), manage complexity
 
 ## A GitHub Service
-- 
+- include service's new js file in index.html (after the script that defines the app module that the custom service will be used in)
+- multiple methods to register a service with Angular e.g.
+```
+var module = angular.module("githubViewer");
+module.factory("github", github);
+```
+
