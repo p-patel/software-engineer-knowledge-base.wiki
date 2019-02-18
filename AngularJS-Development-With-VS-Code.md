@@ -2,6 +2,15 @@ https://robertwray.co.uk/blog/how-to-debug-an-angularjs-app-in-visual-studio-cod
 
 # Windows Javascript Development Environment
 
+## Current Setup
+- VS Code
+- Chrome debugger extension
+- Browser-sync (replace with live-server?)
+
+## VS Code
+https://marketplace.visualstudio.com/items?itemName=msjsdiag.debugger-for-chrome
+
+
 ## Local Dev Server
 Browser-sync, live-server, livereload-js
 
