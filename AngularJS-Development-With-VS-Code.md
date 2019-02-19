@@ -4,6 +4,47 @@ https://robertwray.co.uk/blog/how-to-debug-an-angularjs-app-in-visual-studio-cod
 
 ## Current Setup
 - VS Code
+launch.json
+```
+{
+    "name": "vscode-browser-sync",
+    "version": "1.0.0",
+    "description": "Demo web app project using browser-sync with VS Code",
+    "main": "index.html",
+    "scripts": {
+      "test": "echo \"Error: no test specified\" && exit 1",
+      "start": "browser-sync start --server --files \"**/*.*\""
+    },
+    "keywords": [
+      "demo",
+      "vs-code",
+      "browser-sync"
+    ],
+    "author": "pritesh.patel@fanatics.co.uk",
+    "license": "ISC",
+    "dependencies": {
+      "npm": "^6.7.0"
+    },
+    "devDependencies": {
+      "browser-sync": "^2.26.3"
+    },
+    "configurations": [
+        {
+            "name": "Chrome : Launch with sourcemaps",
+            "type": "chrome",
+            "request": "launch",
+            "url": "http://localhost:3000",
+            "webRoot": "${workspaceRoot}",
+            "sourceMaps": true,
+            "runtimeArgs": [
+            "--remote-debugging-port=9222"
+            ]
+        }
+    ]
+  }
+```
+run browser-sync from terminal: `npm start`
+
 - Chrome debugger extension
 - Browser-sync (replace with live-server?)
 
