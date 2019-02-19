@@ -23,7 +23,7 @@ https://scotch.io/tutorials/how-to-use-browsersync-for-faster-development
 
 
 ## Other tools
-https://code.visualstudio.com/docs/languages/javascript
-https://medium.com/netscape/a-modern-javascript-project-setup-b7842955d1d3
-https://winsmarts.com/how-to-debug-gulp-tasks-in-vscode-e42fb0cd4fb5
+https://code.visualstudio.com/docs/languages/javascript  
+https://medium.com/netscape/a-modern-javascript-project-setup-b7842955d1d3  
+https://winsmarts.com/how-to-debug-gulp-tasks-in-vscode-e42fb0cd4fb5  
 https://hansrwindhoff.wordpress.com/2015/05/05/debugging-task-runner-tasks-like-gulp-with-visual-studio-code-editordebugger/
