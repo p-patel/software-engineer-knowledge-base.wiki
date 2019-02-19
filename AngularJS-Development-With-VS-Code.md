@@ -14,7 +14,7 @@ https://marketplace.visualstudio.com/items?itemName=msjsdiag.debugger-for-chrome
 ## Local Dev Server
 Browser-sync, live-server, livereload-js
 
-https://stackoverflow.com/questions/40045078/vscode-gulp-grunt-script-running-vscode-chrome-debugger-extension/40096464#40096464
+https://stackoverflow.com/questions/40045078/vscode-gulp-grunt-script-running-vscode-chrome-debugger-extension/40096464#40096464  
 https://stackoverflow.com/questions/46945784/how-to-debug-javascript-in-visual-studio-code-with-live-server-running
 https://www.youtube.com/watch?v=THDTDTkyB1I
 https://www.youtube.com/watch?v=GiXWJFIrDaY
