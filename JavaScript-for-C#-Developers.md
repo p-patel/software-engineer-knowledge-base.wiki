@@ -257,3 +257,8 @@ var count = a.calculateCount();
 
 # Practical Application
 
+- Strict mode (what's disallowed)
+- use of variables not first defined with `var`
+- duplicate object properties
+- writing to read-only properties
+- modifying `arguments` Object
