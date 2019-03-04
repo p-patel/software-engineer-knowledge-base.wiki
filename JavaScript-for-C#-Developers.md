@@ -262,3 +262,13 @@ var count = a.calculateCount();
 - duplicate object properties
 - writing to read-only properties
 - modifying `arguments` Object
+
+- Require.js - http://requirejs.org
+- Uses the Asynchronous Module Definition (AMD) pattern
+- Dependency injection for JavaScript
+- loads scripts as they are needed instead of all at the start
+
+- "Compiling" JavaScript
+- Compilation in C# verifies code is syntactically correct and creates IL code packages
+- In JavaScript use JSLint to check for correctness and use minification for packaging
+
