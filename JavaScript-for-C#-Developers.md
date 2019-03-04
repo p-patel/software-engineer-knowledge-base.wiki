@@ -272,3 +272,5 @@ var count = a.calculateCount();
 - Compilation in C# verifies code is syntactically correct and creates IL code packages
 - In JavaScript use JSLint to check for correctness and use minification for packaging
 
+- Summary
+- Need to learn ecosystem as well as the JavaScript language
