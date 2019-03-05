@@ -5,7 +5,7 @@
 - Hosting environments (dev, uat, live)
 
 # Options
-GitHub
-GitLab
-Azure DevOps
-Jira
+- GitHub
+- GitLab
+- Azure DevOps
+- Jira
