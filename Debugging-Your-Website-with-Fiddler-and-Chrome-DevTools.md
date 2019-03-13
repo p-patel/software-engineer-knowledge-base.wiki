@@ -25,6 +25,20 @@ https://app.pluralsight.com/library/courses/fiddler-chrome-developer-tools-debug
 - e.g. view resources retrieved for a web page request and identity any with a 404 response
 
 # Diagnosing and Resolving JavaScript Issues
-- Techniques
-- Chrome DevTools - debugger statement, pretty print, blackbox scripts
-- Fiddler
+## Techniques
+- Chrome DevTools - debugger statement, pretty print, blackbox scripts (e.g. third-pary libraries)
+- Fiddler - make javascript pretty
+
+- use `debugger;` to make the debugger pause on this statement anywhere in the code
+- use *source map*  to keep a mapping between original code and the minified version of the js script
+- enable/disable display of variable values while debugging
+- right-click and blackbox scripts (blackboxed scriptss are listed in Settings
+- execute javascript statements in console to check statements produce expected results
+- Fiddler | Rules | Make Javascript Pretty (Fiddler will intercept files and prettify them which can be viewed in Chrome Debugger) - get JavaScript Fiddler add-on
+
+## Console Object
+- log(), warn(), error() - output to console
+- timeStamp()
+
+
+
