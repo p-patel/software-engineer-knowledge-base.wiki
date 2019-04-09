@@ -21,4 +21,11 @@ https://app.pluralsight.com/library/courses/creating-apps-angular-node-token-aut
 - install ui-router (bower component) and configure state for `/register`
  
 ## App Theme
-- 
+- Bootstrap themes from Bootswatch and theme from Bootsnipp
+
+## ui-sref active
+- use to highlight current page in navigation
+
+# Register Front End Controllers and Services
+
+## 
