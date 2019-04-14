@@ -69,3 +69,5 @@ https://app.pluralsight.com/library/courses/aws-developer-big-picture/
 - Setup a Hosted Zones (root domain name), use Route53 to setup subdomains and configure them to route to AWS resources
 - Route53 pricing - Per Hosted Zone + per 1M queries
 - Route53 health check service - regular checks for a given URL path, with alerts for different rules
+
+# Enhancing Your App with AWS Databases and Application Services
