@@ -28,5 +28,44 @@ https://app.pluralsight.com/library/courses/aws-developer-big-picture/
 - IBM Bluemix - implements the Cloud Foundary infrastructure specification to avoid vendor lockin and skills are also portable
 - Heroku - started as a hosting platform for Ruby on Rails, now supports any major web language and connected services e.g. databases.  App deployment is really simple.  Good for quickly starting off (use for hobby applications?)
 
+# Understanding the Core Services of AWS
+## Elastic Cloud Computer (EC2)
+- EC2 instances are computing resources
+- Instances running operations can increase/decrease automatically
+- EC2 instance is the basic unit of EC2 and is an OS-agnostic virtual server
+- Options: Amazon Machine Image (AMI) = OS + pre-installed applications.  To update an instance with security patches - manually install updates or create a new instance and migrate application code.  Further images are available from AWS Marketplace
+- Options: Instance types (the specification of the instances) - 'Compute Optimized' is the cheapest family
+- Options: Instance details - includes the number of instances with the same image and type with rules for automatic scaling.  Elastic Beanstalk is provided to scale own applications that are installed on installed
+- Options: Add storage (Elastic Block Storage - EBS), live separately from EC2 instances and can be retained/deleted independently.  Distinct from S3 storage as EBS is storage specifically for EC2 instances whereas S3 storage is for storing and serving independent files.  EBS storage volumes can be configured.
+- Optons: Security Group - IP-based communication rules e.g. control who can SSH into instances, allow access between EC2 instances, allow access to db, accept incoming HTTP requests
+- Final step is to create instance with an existing key pair for SSH access
+- EC2 Pricing - charges are per hour based on AMI type and instance type. *Reserved* (cheaper) and *Spot* (cheapest) pricing types are also available. Free tier also available for 12 months
+- EC2 is used under the covers for other services e.g. RDS so managing and configuring instances is a useful skill
 
+## Simple Stoarge Service (S3)
+- A services that stores files
+- Any type of file, maximum filesize of 5TB
+- *Buckets* are the foundational structure in S3 to which you can add, edit and delete objects
+- Configuration options include permissions, hosting options and logging.  Can trigger events when objects are added/modified/deleted, preserve older versions of objects and replicate objects across regions
+- Buckets are assigned URLs through which objects within them are accessed.  URL structure: https://S3BucketRegion/BucketName/ObjectPath
+- Easty to use for static website hosting
+- S3 Pricing Structure - Amount of data stored, number of request and amount of data transferred
 
+## Relations Database Service (RDS)
+- Collection of AWS services for managed relational dbs (AWS manages automated backups, simple software updates and managed infrastructure)
+- Easy configuration and Read Replicas
+- Most major RDS are supported
+- Select EC2 instance
+- Can install a db on own EC2 instance if you want (but does not provide managed services provided by RDS), e.g. can DB snapshots and change hardware easily
+- RDS instance access is controlled through Security Group, to allow EC2 instance access, BI tool access but block external access
+- RDS pricing - depends on type of db, region, EC2 instance type being installed on
+- NoSQL dbs are also supported through other managed database offerings from Amazon
+
+## Route53
+- DNS management
+- Easily configure domain names to resolve to internal AWS services
+- EC2 instances can be configured with public IP addresses, but certain resources like S3 Buckets and load balancers are a little more complicated and don't have static, visible IP addresses.
+- Setup IP address resolution to resources directly, bypassing the need to see an IP (IP resolution still happens in the background)
+- Setup a Hosted Zones (root domain name), use Route53 to setup subdomains and configure them to route to AWS resources
+- Route53 pricing - Per Hosted Zone + per 1M queries
+- Route53 health check service - regular checks for a given URL path, with alerts for different rules
