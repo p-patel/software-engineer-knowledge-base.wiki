@@ -1,0 +1,31 @@
+https://app.pluralsight.com/library/courses/elasticsearch-for-dotnet-developers
+
+# Getting Started
+- Clusters, shards and indexes
+- Documents and data types
+- Querying documents
+- .NET sample open source projects
+
+### What is it?
+- A nosql (document-based), distributed, full-text db
+
+### Why should I use it?
+- Speed - Index millions of documents, query across all and return results fast
+- Relevancy - apply scoring and relevance so best matching documents bubble to top of results
+- Stats - spot trends in your data
+
+### What should I use it for?
+- Blog search engine - return the most relevant results
+- Log analytics tool - identify trends in data
+- Document repository - with docs with many attributes or an unpredictable schema
+
+## Elasticsearch Concepts
+- No tables, no schema required.  Data is stored as JSON documents
+- Documents are saved to an index (db), indexes are stored across multiple shards, shards are stored in one or more servers which are called nodes and this is considered a cluster
+- Simple clustering is what allows easy horizontal scaling of elasticsearch.  When additional nodes are added the shards automatically redistribute themselves to achieve the most balanced distribution of data
+
+## Installation & Configuration
+- requires java runtime
+- ...
+
+# 
