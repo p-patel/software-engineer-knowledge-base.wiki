@@ -28,7 +28,27 @@ https://app.pluralsight.com/library/courses/elasticsearch-for-dotnet-developers
 - requires java runtime
 - ...
 
-Marvel plugin (free for development use)
+- Marvel plugin (free for development use)
 
 # Data Types & Index Options
+## Sample Index and Basic Querying
+### Schemas (Mappings)
+- schema defined in JSON
+```
+http://localhost:9200/my_blog
 
+{
+"mappings": {
+  "post": {
+    "properties": {
+      "user_id": {
+        "type": "integer
+      },
+      "post_text": {
+        "type": "string"
+      }
+    }
+  }
+}
+}
+```
