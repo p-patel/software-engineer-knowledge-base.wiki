@@ -52,3 +52,36 @@ http://localhost:9200/my_blog
 }
 }
 ```
+- id is generated automatically by default
+
+```
+GET /_cat/indices
+
+POST /my_blog
+{
+  "mappings": ...
+}
+
+GET my_blog/_mapping
+
+POST my_blog/post
+{
+  "post_date": "2014-08-20",
+  "post_text": "text",
+  "user_id": 1
+}
+
+GET my_blog/post/_search
+
+GET my_blog/post/<id>
+
+POST my_blog/post/1
+{
+  "post_date": "2014-08-20",
+  "post_text": "text with id 1",
+  "user_id": 1,
+}
+
+GET my_blog/post/1
+```
+
