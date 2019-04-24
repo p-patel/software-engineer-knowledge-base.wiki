@@ -85,3 +85,8 @@ POST my_blog/post/1
 GET my_blog/post/1
 ```
 
+### Data Types and Options
+- data types: string, numbers (float, double, byte, short, integer, long - java number types), boolean, date (UTC by default, multiple types can be specified at the same time), binary (good for image or blob, stored in base64 string, not indexed by default)
+
+- creating an index
+- settings section: `index: number_of_shards`
