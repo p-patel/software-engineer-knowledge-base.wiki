@@ -28,4 +28,7 @@ https://app.pluralsight.com/library/courses/elasticsearch-for-dotnet-developers
 - requires java runtime
 - ...
 
-# 
+Marvel plugin (free for development use)
+
+# Data Types & Index Options
+
