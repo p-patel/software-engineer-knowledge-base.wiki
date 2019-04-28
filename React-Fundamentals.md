@@ -100,5 +100,17 @@ Disadvantages
 - TypeScript and Flow offer static type checking, superior to PropTypes as they offer compile-time checking
 - TypeScript and Flow are excellent additions to a React project - help to model problem domain, reason about the solution and prevent type related bugs
 
+## Testing Components
+- Testing should focus on application logic. React is a UI technology and generally React components should not contain application logic
+- There are properties of React components that are suitable for testing.  Functional components that are favoured, are a simple function from Props to JSX and are easy to test by rendering the function with a set of Props and reasoning about the result. Events can also be simulated (like clicking a button) and assertions made about what happens.
+- create-react-app applications are already setup for testing using Jest, run tests using `npm test`
+- Testing a component with ReactDOM:
+```
+const div = document.createElement("div");
+ReactDOM.render(<Hello now={moment.toISOString()} />, div);
+```
+- For more sophisticated testing of React components use Enzyme with its React adapter.  Install using `npm install -save-dev enzyme enzyme-adapter-react-16`
+
+
 
 
