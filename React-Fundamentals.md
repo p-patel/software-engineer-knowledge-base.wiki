@@ -111,6 +111,8 @@ ReactDOM.render(<Hello now={moment.toISOString()} />, div);
 ```
 - For more sophisticated testing of React components use Enzyme with its React adapter.  Install using `npm install -save-dev enzyme enzyme-adapter-react-16`
 
+# JSX
+
 
 
 
