@@ -6,3 +6,10 @@ yo angular
 grunt serve
 ```
 if you get an error, may need to run: `bower install`
+```
+mkdir <app_dir>
+cd <app_dir>
+yo angular
+
+```
+basics tutorial: https://www.sitepoint.com/kickstart-your-angularjs-development-with-yeoman-grunt-and-bower/
