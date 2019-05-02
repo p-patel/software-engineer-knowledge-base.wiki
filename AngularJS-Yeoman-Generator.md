@@ -6,6 +6,7 @@ cd <app_dir>
 yo angular
 ```
 (do NOT select sass during yeoman options as running the app will fail on missing 'compass' dependency)
+
 `grunt serve`
 
 if you get an error, may need to run: `bower install`
