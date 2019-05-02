@@ -12,4 +12,6 @@ cd <app_dir>
 yo angular
 
 ```
-basics tutorial: https://www.sitepoint.com/kickstart-your-angularjs-development-with-yeoman-grunt-and-bower/
+basics tutorials:
+https://www.airpair.com/js/using-angularjs-yeoman
+https://www.sitepoint.com/kickstart-your-angularjs-development-with-yeoman-grunt-and-bower/
