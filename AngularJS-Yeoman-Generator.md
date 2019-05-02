@@ -1,6 +1,6 @@
 Getting Started:
 ```
-npm i --g yo bower grunt-cli
+npm i -g yo bower grunt-cli
 npm i -g generator-angular
 yo angular
 grunt serve
