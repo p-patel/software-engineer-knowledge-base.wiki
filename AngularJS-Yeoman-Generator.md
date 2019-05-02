@@ -9,7 +9,7 @@ yo angular
 
 run app with `grunt serve`
 
-if you get an error, may need to run: `bower install`
+if you get an error, may need to run `bower install`
 
 basics tutorials:
 https://www.airpair.com/js/using-angularjs-yeoman
