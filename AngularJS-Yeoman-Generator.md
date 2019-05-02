@@ -11,6 +11,8 @@ run app with `grunt serve`
 
 if you get an error, may need to run `bower install`
 
-basics tutorials:
+Basics tutorials:
+
+https://medium.com/@riittagirl/yeoman-rules-angular-js-d3b8c93e72c5
 https://www.airpair.com/js/using-angularjs-yeoman
 https://www.sitepoint.com/kickstart-your-angularjs-development-with-yeoman-grunt-and-bower/
