@@ -72,21 +72,24 @@ creates my_blog index with specified mappings
   "post_date": "2014-08-20",
   "post_text": "text",
   "user_id": 1
-}```
+}
+```
 inserts a document that corresponds to the document
 
-`GET my_blog/post/_search` 
+`GET my_blog/post/_search` a basic search
 
-`GET my_blog/post/<id>`
+`GET my_blog/post/<id>` query for document with specified id
 
 ```POST my_blog/post/1
 {
   "post_date": "2014-08-20",
   "post_text": "text with id 1",
   "user_id": 1,
-}```
+}
+```
+creates a document with the specified id
 
-`GET my_blog/post/1`
+`GET my_blog/post/1` gets the document with the specified id
 
 
 ### Data Types and Options
