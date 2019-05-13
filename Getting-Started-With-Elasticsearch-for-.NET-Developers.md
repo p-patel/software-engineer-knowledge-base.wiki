@@ -56,36 +56,38 @@ https://app.pluralsight.com/library/courses/elasticsearch-for-dotnet-developers
 ```
 - id is generated automatically by default
 
-```
-GET /_cat/indices
+`GET /_cat/indices` get existing indices
 
-POST /my_blog
+```POST /my_blog
 {
   "mappings": ...
 }
+```
+creates my_blog index with specified mappings
 
-GET my_blog/_mapping
+`GET my_blog/_mapping` gets the schema for my_blog schema
 
-POST my_blog/post
+```POST my_blog/post
 {
   "post_date": "2014-08-20",
   "post_text": "text",
   "user_id": 1
-}
+}```
+inserts a document that corresponds to the document
 
-GET my_blog/post/_search
+`GET my_blog/post/_search` 
 
-GET my_blog/post/<id>
+`GET my_blog/post/<id>`
 
-POST my_blog/post/1
+```POST my_blog/post/1
 {
   "post_date": "2014-08-20",
   "post_text": "text with id 1",
   "user_id": 1,
-}
+}```
 
-GET my_blog/post/1
-```
+`GET my_blog/post/1`
+
 
 ### Data Types and Options
 - data types: string, numbers (float, double, byte, short, integer, long - java number types), boolean, date (UTC by default, multiple types can be specified at the same time), binary (good for image or blob, stored in base64 string, not indexed by default)
