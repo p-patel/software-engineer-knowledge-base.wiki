@@ -35,8 +35,7 @@ https://app.pluralsight.com/library/courses/elasticsearch-for-dotnet-developers
 ### Schemas (Mappings)
 - schema defined in JSON
 ```
-http://localhost:9200/my_blog
-
+(POST) http://localhost:9200/my_blog (where my_blog is the name of the index to be created)
 {
 "mappings": {
   "post": {
@@ -46,6 +45,9 @@ http://localhost:9200/my_blog
       },
       "post_text": {
         "type": "string"
+      },
+      "post_date": {
+        "type": "date"
       }
     }
   }
