@@ -109,4 +109,21 @@ https://app.pluralsight.com/library/courses/aws-developer-big-picture/
 
 # Harnessing the Power of AWS from the Command Line to Code
 
-## 
+## Web Console
+- Services broken down by taxonomy
+- Resources Groups group resource by a particular function
+- Drag and drop common service shortcuts onto the main menu bar
+- Regions - many resources are not available to other resources across regions
+- Access Keys setup access for CLI and SDK access
+
+## SDKs
+- AWS Services code libraries for interactions with AWS services (typically wrap HTTP requests) and include code examples
+- Most popular languages supported
+- See http://github.com/aws
+
+## CLI
+- Type manual commands and/or create Shell scripts / Batch files
+- `aws <service> <command> <arguments>`
+- install using Windows installer or pip package
+- configuration - set access key, secret key and default region (access keys and secret keys are configured in Web Console)
+- `aws dynomodb put-item --table-name aws-developer --item "{<add some json here (escape any double-quotes)>}"`
