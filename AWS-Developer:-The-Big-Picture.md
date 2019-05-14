@@ -71,3 +71,42 @@ https://app.pluralsight.com/library/courses/aws-developer-big-picture/
 - Route53 health check service - regular checks for a given URL path, with alerts for different rules
 
 # Enhancing Your App with AWS Databases and Application Services
+
+## Elastic Beanstalk
+- Application deployment and management
+- Provides a tool to manage and monitor EC2 instances.
+- Built around the concept of an application that contains multiple versions (upto 500)
+- Environments can be configured - e.g. test, prod
+- Dashboard available providing access to logging and metrics
+- Free (you pay for EC2 instances, load balancers and S3 separately)
+
+## DynamoDB
+- Document and Key/Value based NoSQL data storage
+- Works on the basis of a table which is unlimited in size
+- Billing is based on capacity read units and capacity write units
+
+## RedShift
+- Data warehousing solution
+- Import data from RDS, DynamoDB and S3 through ETL pipelines
+- Clustered node instances
+- Security - encrypt entire warehouse, VPC Protection, no Public IP possible
+- Available in Dense Storage and Dense Compute configurations
+
+## Virtual Private Cloud
+- Groups together resources with a shared access policy and that have a logical grouping
+- Subnets are used to split private and public accessible groups and assign different rules
+- Use a routing table and network ACL to secure resource access
+- Free
+
+## CloudWatch
+- Monitoring services for other Amazon cloud services
+- Offers monitoring of resources and alerts
+
+## CloudFront
+- Content delivery network - serve files globally with very fast connections
+- Combines S3, EC2, Route53 and load balancer
+- Free tier - 50Gb outgoing data and 2 million requests per month
+
+# Harnessing the Power of AWS from the Command Line to Code
+
+## 
