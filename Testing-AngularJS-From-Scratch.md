@@ -46,3 +46,24 @@ then, in spec (test) file:
 - to use negation of the custom matcher, use `expect(taxi).not.toBeAReasonableExpense();`
 
 ## Spies
+- Jasmine feature: 'Spies' - e.g. test whether methods have been called and for creating mocks
+```
+var spyCallback = jasmine.createSpy('callBackSpy');
+expensesDataService.persistExpenses(spyCallback);
+expect(spyCallback).toHaveBeenCalled();
+```
+also, 
+```
+var spy = spyOn(expensesDataService, 'persistExpenses');
+expensesDataService.persistExpenses();
+expect(spy).toHaveBeenCalled();
+```
+- can use spies to fake behaviour
+- can use spies to create mocks:
+```
+var spy = spyOn(expensesDataService, 'persistExpenses').and.callFake(function(){
+  return 3;
+  });
+var numberOfRecordsPersisted = expensesDataService.persistExpenses();
+expect(numberOfRecordsPersisted).toEqual(3);
+```
