@@ -5,6 +5,7 @@ https://app.pluralsight.com/library/courses/testing-angularjs-from-scratch/
 - Jasmine, test framework; Karma, test runner
 
 # BDD and AngularJS
+...
 
 # Spy vs. Spy
 ## Introduction
