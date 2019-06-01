@@ -12,3 +12,23 @@ https://app.pluralsight.com/library/courses/javascript-design-patterns/
 - capture the `this` object if the caller isn't trusted
 
 ## Observable Properties
+
+## Creating Observable Properties
+
+## Observable Property Futures
+
+# Timer Patterns
+## Introduction
+- `setTimeout()` and `setInterval()`
+- NB. delays < 4ms will bumped to 4ms
+- Timers won't start until the outer-most function is finished
+
+## Timer Overview
+- consider the timer stack
+
+## Asynchronous Execution Pattern
+- 
+
+## Demo: Asynchronous Execution Pattern
+- 
+
