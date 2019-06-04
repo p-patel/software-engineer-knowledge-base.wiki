@@ -31,14 +31,19 @@ https://app.pluralsight.com/library/courses/fiddler-chrome-developer-tools-debug
 
 - use `debugger;` to make the debugger pause on this statement anywhere in the code
 - use *source map*  to keep a mapping between original code and the minified version of the js script
-- enable/disable display of variable values while debugging
-- right-click and blackbox scripts (blackboxed scriptss are listed in Settings
+- enable/disable display of variable values while debugging (in Settings)
+- right-click source code and select 'Blackbox script' (blackboxed scripts are listed in Settings | Blackboxing)
 - execute javascript statements in console to check statements produce expected results
-- Fiddler | Rules | Make Javascript Pretty (Fiddler will intercept files and prettify them which can be viewed in Chrome Debugger) - get JavaScript Fiddler add-on
+- Fiddler | Rules | Make Javascript Pretty (Fiddler will intercept files and prettify them which can be viewed in Chrome Debugger) - requires 'JavaScript Formatter' Fiddler add-on
 
 ## Console Object
-- log(), warn(), error() - output to console
+- log(), info(), warn(), error() - output to console
 - timeStamp()
 
+- assert() - displays a message only if assert is not true
+- dir() - pass object to display
+- trace() - current stack trace
+- group("A"), log(), log(), groupEnd("A") - groups logs
+- time("Stuff"), timeEnd("Stuff") - logs time taken
 
-
+# Diagnosing And Resolving CSS Issues
