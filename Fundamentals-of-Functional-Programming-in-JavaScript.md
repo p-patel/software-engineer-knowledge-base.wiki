@@ -15,3 +15,18 @@ https://app.pluralsight.com/library/courses/javascript-functional-programming-fu
 ## Libraries
 - RamdaJS, lodash/fp
 
+# The Power of Functions
+## First Class Functions
+- pass functions as arguments, assign functions to variables
+## Returning Functions
+- a function that can return other functions
+- _currying_ converts a function that accepts multiple parameters into a series of functions that each only take 1 parameter e.g. `byId(2)(item)`
+- partial application - supplying fewer parameters than needed, with the remaining parameters being provided to the returned function later
+- note the difference between _currying_ and _partial application_. With both concepts you can build up functions that don't yet have all the parameters they need
+- see Ramda's `R.curry()` that will work with any number of parameters
+## Pure Functions
+- 1. doesn't depend on any data other than what's passed in
+- 2. doesn't modify any data other than what's returned
+## Function Composition
+- combining functions to create a new function
+- use `R.pipe()` and `R.compose()` to improve readability of function compositions
