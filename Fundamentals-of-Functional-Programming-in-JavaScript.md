@@ -11,5 +11,7 @@ https://app.pluralsight.com/library/courses/javascript-functional-programming-fu
 - In imperative programming you need to reason about two dimensions - what is it doing? and 'how does it do it?'. In declarative programming you reduce this to just one - what is it doing?
 - Testing is easier as unlike in an imperative paradigm, setting up the application state is easier (it's just the values passed into the function) and asserting correct behaviour is easier (it's just checking the value returned by the function)
 
-## Declare What You Mean
-- 
+# Declare What You Mean
+## Libraries
+- RamdaJS, lodash/fp
+
