@@ -59,3 +59,14 @@ myImmutable.sort(); //sort cannot be called on immutable structure
 ## Summary
 - seamless immutable can be introduced into a codebase by limiting it to an area you are working on and exposing mutable data structures outside of that using `asMutable()` to avoid forcing other developers to embrace it as well.  Adoption can be controlled and managed over time in this way.
 # Testing Your Functions
+## Common Test Problems
+- Setup of tests is time-consuming - requiring set up of dependencies required to perform the test
+## Testing With Functional Programming
+- Testing pure functions is simplified as it only requires checking/asserting the value returned by the pure function
+## Summary
+- Simple setup - no mock/stub any other functions
+- Declarative nature of functional programming - in particular simplification of loops
+- Power of functions - as variables, compose functions of other functions
+- Side effects when state is altered outside of the scope of the function
+- Performance - with object reuse and garbage collection
+- React, Redux and Ramda all use functional programming
