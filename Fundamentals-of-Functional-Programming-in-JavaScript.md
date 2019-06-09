@@ -30,3 +30,32 @@ https://app.pluralsight.com/library/courses/javascript-functional-programming-fu
 ## Function Composition
 - combining functions to create a new function
 - use `R.pipe()` and `R.compose()` to improve readability of function compositions
+
+# Side Effects May Be Harmful
+## Side Effects May Be Harmful
+- 3 parts of functional programming - declarative (what vs. how), power of first-class and pure functions, data doesn't change
+## What Are Side Effects?
+- Alters data outside of it's scope
+- A program must have side effects; need to be deliberate about when and why they occur
+- Side effects can slow debugging
+## Why immutability is important?
+- Immutable structures make programs easier to reason about
+- With immutability, each function has it's own copy of the data that cannot be altered unexpectedly by another function
+## Immutability and Performance
+- Immutability is still performant as copying data copies the reference of object properties, not the entire object for object properties that are unchanged when the new copy of the object is being created. Also garbage collection ensures old objects that no longer required are collected and the memory recycled
+## Seamless Immutable
+- No native JavaScript immutable structures, note `const myObject = {};` indicates the object is read-only but properties on the object can still be added and deleted
+- 'seamless-immutable' lib enables immutable data structures and works with plain old JavaScript data structures
+- e.g.
+```
+let myImmutable = Immutable([3,5,1,2,4]);
+myImmutable.sort(); //sort cannot be called on immutable structure
+```
+- instead this can be sorted using R.sort() which does not alter `myImmutable`
+- use `.asMutable()` to create a new mutable copy of the data structure when required
+- `Immutable()` can be used for arrays and objects
+- `.set()` can be used to set properties on a newly created immutable object
+- `.setIn()` can be used to provide a path to a property to set a value on
+## Summary
+- seamless immutable can be introduced into a codebase by limiting it to an area you are working on and exposing mutable data structures outside of that using `asMutable()` to avoid forcing other developers to embrace it as well.  Adoption can be controlled and managed over time in this way.
+# Testing Your Functions
