@@ -10,5 +10,17 @@ https://app.pluralsight.com/library/courses/go-getting-started/
 
 ## The First Program
 - http://play.golang.org - playground
-- `main()` function in `main` package is the program entry-point
- 
+- `func main()` function in `package main` package is the program entry-point
+- `funct init()` is run the first time the module is referenced by another module
+
+## A Tour of golang.org
+- language and standard library reference
+- packages
+- blog - latest best practices and tools
+
+## The Development Environment
+- (Atom)
+
+# Data Types and Operators
+## Primitive Data Types
+- ...
