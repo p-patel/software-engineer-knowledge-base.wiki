@@ -32,9 +32,67 @@ X
 X
 
 # Adapter Pattern
-## Introducion
+## Motivating Example
+- A class that would be useful to your application does not implement the interface you require
+- You are designing a class or framework and you want to ensure it is usable by a wide variety of as-yet-unwritten classes and applications
+- Adapters are also commonly known as _Wrappers_
+- This module refers only to _object adapters_, which do not require multiple inheritance (as _class adapters_ do)
+## Graphic Example
+- The 'shape' of the interface the consumer class has and the 'shape' of the interface the library class has are different.  The adapter maps the interface from the library class to the consumer class so that the library class can be used.
+## Real World Example
+- A real world analogy is a UK-to-US plug adapter
+## Intent
+- Convert the interface of a class into another interface clients expect
+- Allows classes to work together that couldn't otherwise due to incompatible interfaces
+- _Future-proof_ client implementations by having them depend on Adapter interfaces, rather than concrete classes directly
+## Applicability
+- You want to use an existing class, but its interface does not match the one you require
+- You want to create a reusable class that cooperates with unrelated or unforeseen classes (i.e. classes that won't necessarily share the same interface)
+- You need to use several existing subclasses, but it's impractical to adapt their interface by subclassing every one.
+## Structure
+- Client -> IAdapter.Operation() -> ConcreteAdapter.Operation() _calls/wraps_ -> Adaptee.AdaptedOperation()
+- Client wants to use Adaptee but can't due to incompatible interface
+## How It Gets Used
+- Client depends on the Adapter interface, rather than a particular implementation
+- At least one concrete Adapter class is created to allow the client to work with a particular class that is requires
+- Future client needs for alternate implementations can be satisfied through the creation of additional concrete Adapter classes
+- Effective way to achieve Open/Closed principle
+## Collaboration
+- Client calls operations on the Adapter instance
+- Adapter instance calls Adaptee operations that carry out the request
+## Consequences
+- A single Adapter interface may work with many Adaptees:
+* One Adaptee and all of its subclasses
+* Separate adaptees via separate concrete Adapter implementations
+- Can be difficult to override Adapter behaviour (with Object Adapter) - _difficult when compared to using multiple inheritance_:
+* Must subclass Adaptee and override behaviour
+* Then change concrete Adapter implementation to refer to Adaptee subclass
+- This is because we are using composition and not inheritance
+## Implementation Example
+- ADO.NET's `IDataAdapter`
+## Demo
+- A `DataRenderer` class that accepts an `IDbDataAdapter` constructor parameter.  `DataRenderer` can be instantiated with any concrete instance of `IDbDataAdapter` to read data from any database.  `DataRender.Render(TextWriter writer)` then writes data from any concrete class that implements `IDbDataAdapter` to `writer`.
+- Also `PatternRenderer` class demo that has a `IDataPatternRenderer`dependency.  `PatternRenderer.ListPatterns(IEnumerable<Pattern> patterns)` calls `ListPatterns(IEnumerable<Pattern> patterns)` on this dependency.  An adapter class implements `IDataPatternRenderer` and acts as the adapter in this scenario, wrapping any Adaptee class.
+## Related Patterns
+- Repository - a higher level pattern that is a very common use of the Adapter pattern
+- Strategy - The Adapter pattern is often passed into a class or method (in constructor, parameter or property) that depends on it, thus implementing the Strategy pattern
+- Facade - Adapter and Facade are both wrappers.  The Facade pattern attempts to simplify the interface and often wraps multiple classes, while the Adapter typically wraps a single Adaptee, and is not generally concerned with simplifying the interface.
+## References
+- Design Patterns - Gang of Four
+- Design Patterns Explained
+- Design Patterns in C#
+- Head First Design Patterns (alternative view of design patterns - recommended!)
+## Summary
+- The Adapter pattern wraps a needed class with a class that implements a required interface
+- By writing client classes so they depend on adapters, we future-proof these classes, ensuring they can be made to work with as-yet-unwritten implementation libraries
+- Remember the Open/Close principle
 
 # Bridge Pattern
+## Introduction
+- 
+
+
+
 # The Builder Pattern
 # Chain of Responsibility
 # The Command Pattern
