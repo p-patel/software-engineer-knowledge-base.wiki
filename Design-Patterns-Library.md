@@ -89,7 +89,12 @@ X
 
 # Bridge Pattern
 ## Introduction
-- 
+- "Decouple an abstraction from its implementation so the two can vary independently"
+- Abstraction - generally a classification of a group of things or something that exists in our problem domain - e.g. a base class or interface that abstracts away a concept that can have multiple implementations.
+- Abstractions are coupled to implementation be default
+- Bridge pattern: Abstraction -> Abstraction -> Implementation.  By putting the implementation behind another abstraction / level of indirection, the original abstraction and implementation are decoupled.  This allows both the abstraction and implementation to change independently with the 'glue' in-between that binds them together.  The Bridge is the bridge that is connecting the two things that are independent to each other.
+## Nom Nom Burger
+- Separate Burger from fries/drink or milk/vegetables
 
 
 
