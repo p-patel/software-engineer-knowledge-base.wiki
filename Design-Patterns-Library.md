@@ -149,8 +149,18 @@ Refined Abstraction (`Manuscript` subclass) "is a" Abstraction (`Manuscript`) "h
 - creation of each new variation of the object requires the definition of a new class which will repeat creation business logic
 - alternatively, define abstract methods for each step of the creation process in base abstract class `SandwichBuilder`.  Subclasses can then implement custom logic for each step of creation
 - next define `SandwichMaker` class with `SandwichBuilder` dependency and `BuildSandwich()` which defines the creation process using the creation steps previously defined by calling them on `SandwichBuilder`.  `SandwichMaker.GetSandwich()` returns sandwich instance from `SandwichBuilder`
-- `MySandwichBuilder` and `ClubSandwichBuilder` subclass `SandwichBuilder` and just implement each of the creation steps (the 'ingrediants'). `SandwichMaker` controls the build process through its defined creation process
+- `MySandwichBuilder` and `ClubSandwichBuilder` subclass `SandwichBuilder` and just implement each of the creation steps (the 'ingredients'). `SandwichMaker` controls the build process through its defined creation process
 - Define `SandwichBuilder` subclasses as required
+## What We Built
+- The UML:
+Director "has a" Builder. Concrete Builder "is a" Builder. Concrete Builder "builds a" Product
+- Concrete Builder defines the steps of creation, Director has the process of creation
+- Director just needs the ingredients, it already knows the creation process
+- Builder defines the steps and holds instance of the product
+- Concrete Builder defines the ingredients - will be more than one of these
+- Product is what is being built with the same types but different data
+## Variations
+- .NET StringBuilder does not implement the builder pattern
 
 
 
