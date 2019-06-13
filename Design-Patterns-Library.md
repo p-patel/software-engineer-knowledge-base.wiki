@@ -94,11 +94,75 @@ X
 - Abstractions are coupled to implementation be default
 - Bridge pattern: Abstraction -> Abstraction -> Implementation.  By putting the implementation behind another abstraction / level of indirection, the original abstraction and implementation are decoupled.  This allows both the abstraction and implementation to change independently with the 'glue' in-between that binds them together.  The Bridge is the bridge that is connecting the two things that are independent to each other.
 ## Nom Nom Burger
-- Separate Burger from fries/drink or milk/vegetables
-
-
+- Separate burger from combining with either fries & drink or milk & vegetables.  Simplifies combinations and simplifies addition of new combination options (e.g. new type of burger)
+## Initial Problem
+- `FAQ`, `Book`, `TermPaper` classes with common `Print()` method
+- Refactor by defining `IManuscript` with `Print()` method.  Allows iterating over `IManuscript` collection and calling `Print()`.  Concrete implementations of `IManuscript` are `FAQ`, `Book`, `TermPaper`
+## Wrong Solution
+- New requirement: Print manuscripts backwards
+- Wrong solution - inherit from existing concrete implementation classes and override `Print()` method
+- This requires new subtype for each existing concrete implementation class
+- Instead create an abstraction for the implementation of printing - this leads to the Bridge pattern
+## Refactoring to Bridge
+- `Print()` method uses `formatter.Format("Title", Title);` to output text instead
+- change `IManuscript` to abstract class `Manuscript` with new `IFormatter` dependency
+- existing `FAQ`, `Book`, `TermPaper` classes now inherit from `Manuscript` class and override abstract method `void Print()`.  Constructors for these subclasses take the `IFormatter` dependency and pass to base abstract class
+## Standard Formatter
+- create `StandardFormatter` class that implements `IFormatter` and pass into each `Manuscript` subclass constructors when instantiating
+- `Manuscript` subclasses now use the `IFormatter` abstraction as an extra level of indirection to the implementation of the formatting functionality
+## Reverse Formatter
+- Add `BackwardsFormatter` that implements `IFormatter` that outputs text in reverse using `new string(value.Reverse().ToArray())`
+- Alternatively, this implementation can be passed into `Manuscript` subclass constructors when instantiated
+## Fancy Formatter
+- A third `IFormatter` implementation that outputs a fancy text output
+## What We Did
+- UML:
+Refined Abstraction (`Manuscript` subclass) "is a" Abstraction (`Manuscript`) "has a" Implementor (`IFormatter`) "is a" Concrete Implementor (`StandardFormatter`, `BackwardsFormatter`, `FancyFormatter`)
+## Common Usages
+- UI: multi-platform UIs will allow different shapes to be drawn using an implementation of a platform-specific Drawing API
+- Persistance: persistance layer will contain an abstraction to the particular type of persistances e.g. db, file, streaming over the network etc.
+- .NET Provider Model: implemented as a bridge pattern, e.g. Authorisation provider or Membership provider
+- A large class hierarchy which is split on different implementations of an abstraction and combinations of these implementations with another abstraction is a good candidate for the Bridge pattern to simplify the class hierarchy and allows simpler combinations
+- Summary
+- We covered the meal menu that separates the meal combos from the actual burgers
 
 # The Builder Pattern
+## Introduction
+- Problem 1: Too many paramters
+- Problem 2: Order dependent
+- Problem 3: Different constructions
+- What We Built
+- Variations
+## Understanding Builder
+- _Separates the construction of a complex object from its representation such that the same construction process can be used to create different representations_ (aka separate the logic from the data and reuse that logic)
+- A Dialogue - scenario is where you have to pass many parameters to an object and set properties on it to configure the object as required
+- Another Dialogue - pass ingredients and the steps to make a sandwich are used
+## Problem 1
+- constructor with many parameters, can also be multiple such constructors
+- can change constructor parameters to properties which can be set to configure the object instead (this requires public properties to be created and user must remember all the properties)
+## Problem 2
+- the new solution requires the user to remember all the properties that need to be set
+- setting of properties means order of creation can no longer be controlled
+- can create class `MySandwichBuilder` with `CreateSandwich()` in which all the properties are set and the instance is created.  Can then call `GetSandwich()` on the builder class to retrieve the built sandwich instance
+- `CreateSandwich()` can apply instance creation business logic as required
+## Problem 3
+- creation of each new variation of the object requires the definition of a new class which will repeat creation business logic
+- alternatively, define abstract methods for each step of the creation process in base abstract class `SandwichBuilder`.  Subclasses can then implement custom logic for each step of creation
+- next define `SandwichMaker` class with `SandwichBuilder` dependency and `BuildSandwich()` which defines the creation process using the creation steps previously defined by calling them on `SandwichBuilder`.  `SandwichMaker.GetSandwich()` returns sandwich instance from `SandwichBuilder`
+- `MySandwichBuilder` and `ClubSandwichBuilder` subclass `SandwichBuilder` and just implement each of the creation steps (the 'ingrediants'). `SandwichMaker` controls the build process through its defined creation process
+- Define `SandwichBuilder` subclasses as required
+
+
+
+
+
+
+
+
+
+
+
+
 # Chain of Responsibility
 # The Command Pattern
 # Composite Pattern
