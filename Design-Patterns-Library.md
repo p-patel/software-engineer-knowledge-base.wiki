@@ -161,19 +161,26 @@ Director "has a" Builder. Concrete Builder "is a" Builder. Concrete Builder "bui
 - Product is what is being built with the same types but different data
 ## Variations
 - .NET StringBuilder does not implement the builder pattern
-
-
-
-
-
-
-
-
-
-
-
+- Fluent syntax for building objects is not the builder pattern as it does not fulfill the Director role that enforces the creation buisiness logic.  (_What if a `.Build()` method is called at the end to create the object and implements the creation business logic??_)
+## Summary
+- The goal is to separate the creation business logic from the data and reuse the business logic
+- Problem 1: Too many parameters
+- Problem 2: Order dependent (order properties are set and/or missing property values)
+- Problem 3: Different constructions - different concrete builders that use the same director
 
 # Chain of Responsibility
+## Introduction
+- 
+
+
+
+
+
+
+
+
+
+
 # The Command Pattern
 # Composite Pattern
 # Decorator Design Pattern
