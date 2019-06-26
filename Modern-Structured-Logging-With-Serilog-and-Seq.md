@@ -38,3 +38,5 @@ Log.Logger = logger; // stores logger in Serilog static property
 // can instead now log using...
 Log.Logger.Information("Added user");
 ```
+
+## Logging to a Single Text File
