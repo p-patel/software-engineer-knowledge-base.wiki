@@ -40,3 +40,11 @@ Log.Logger.Information("Added user");
 ```
 
 ## Logging to a Single Text File
+- use `WriteTo.File("logfile.txt")'` in fluent syntax to log to file instead of console
+- create custom log format using template string e.g. `"{Timestamp:yyyy-MMM-dd HH:mm:ss.fff zzz} [{Level}] {Message}{NewLine}{Exception}";` and use custom template in configuration e.g. `.WriteTo.File("logfile.txt", outputTemplate: customTemplate).CreateLogger();`
+- change default log file max size e.g. `WriteTo.File("logfile.txt", fileSizeLimitBytes: 300);` can also set to `null` for no limit size
+
+## Logging to Multiple Rolling Text Files
+
+
+
