@@ -45,6 +45,13 @@ Log.Logger.Information("Added user");
 - change default log file max size e.g. `WriteTo.File("logfile.txt", fileSizeLimitBytes: 300);` can also set to `null` for no limit size
 
 ## Logging to Multiple Rolling Text Files
+- create a new rolling daily log file with date appended to filename: `.WriteTo.RollingFile("rollinglogfile.txt").CreateLogger();`
+- set retained file count limit: `.WriteTo.RollingFile("rollinglogfile.txt", retainedFileCountLimit: ").CreateLogger();`
 
+## Logging Structured Data
+- log structured data using named properties e.g. `Log.Information("Added user {UserName}, Age {UserAge}", name, age);` stores properties as structured data that can be queried if the underlying sink/data store supports it, otherwise data value is stored in the log
+- storing scalar data: boolean, numbers, strings, dates/times and others categories.
+- storing collections and objects: IEnumerable, Dictionary<string, int> (where dictionary key must be a scalar type); objects that is not a scalar type or supported collection type will be logged using the `.ToString()` representation of the object
+- retaining object structure: use destructuring operator (individual properties of the class will be stored) `Log.Information("Color is: {@Color}", faveColor);`
 
-
+## 
