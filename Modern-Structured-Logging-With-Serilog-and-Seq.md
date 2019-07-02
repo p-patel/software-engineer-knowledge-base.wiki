@@ -77,5 +77,86 @@ Log.Logger.Information("Added user");
 - example log `Log.Information("Added user {@NewUser}", userToAdd);`
 - logged data is now queryable in RavenDB
 
-## Module Summary
-- 
+# Serilog - Beyond the Fundamentals
+## Message Templates and Formatting
+- literal formatting: e.g. string with no quote marks `{Name:l}`, number decimal places `{PI:0.00}`
+
+## Logging Levels
+- Verbose, Debug, Information, Warning, Error, Fatal
+
+## Configuring Minimum Logging Severity Levels
+- configure minimum logging level in Logger configuration, e.g. `ILogger logger = new LoggerConfiguration().MinimumLevel.Verbose()`
+
+## Sink Specific Minimum Severity Levels
+- configure logging level per sink, e.g. `.WriteTo.File("verboselog.txt", restrictedToMinimumLevel: LogEventLevel.Verbose)
+- can configure an overall level as well as per-sink level
+
+##  Log Storage and Retention Strategy
+- common strategy is to log to files locally
+- may log debug level to rolling files and information to NoSQL db
+- considerations:
+audit/legal requirements - what? retention requirement?
+log content/security - what? who has access?
+redundancy - off-box remote + on-box files
+fault investigation / resolution - minimum level, typical support incident period (will need logs to be kept for at least this period, also may mean queryable data may only need to be kept in NoSQL db for this period with file-based logging maintained for longer if required)
+
+## Adding Log Context
+- create contextual logger, e.g.
+```
+var contextLogger = Log.Logger.ForContext<Program>();
+
+contextLogger.Information(...);
+
+{
+  ...
+  "Properties": {
+    "FirstNumber: 10,
+    "SecondNumber": 5,
+    "Result": 2,
+    "SourceContext": "Console.Application.Program"
+  }
+}
+```
+
+## Custom Filtering Which Events to Log
+- configure per sink, e.g. 
+`.Filter.ByExcluding(x => x.Properties.ContainsKey("CommandLineArguments")`
+and similarly `.Filter.ByIncludingOnly(x => x.MessageTemplate.Text.Contains("Attempting to divide"))`
+and also `.Filter.ByExcluding(Matching.WithProperty("CommandLineArguments"))
+can also filter by `Matching.FromSource()`
+
+## Correlating Log Entries
+- add correlation properties to a logger, e.g. `var corrLog = Log.Logger.ForContext("OrderId", orderId);
+- all logs created with this logger will contain the added correlation data
+
+## Enriching Log Events With Additional Data
+- add enrichment properties to a logger that will be included in all log messages added with this logger, e.g.
+```
+var logger = new LoggerConfiguration()
+  .Enrich.WithProperty("ApplicationName", "PlaceOrder")
+  ...
+```
+- can also create custom enricher, e.g.
+```
+public class ApplicationsDetailsEnricher : ILogEventEnricher
+{
+  public void Enrich(LogEvent logEvent, ILogEventPropertyFactory propertyFactory){
+    var applicationAssembly = Assembly.GetEntryAssembly();
+
+    var name = applicationAssembly.GetName().Name;
+    var version = applicationAssembly.GetName().Version;
+
+    logEvent.AddPropertyIfAbsent(propertyFactory.CreateProperty("ApplicationName", name);
+    logEvent.AddPropertyIfAbsent(propertyFactory.CreateProperty("ApplicationVersion", version);
+  }
+}
+```
+usage: `.Enrich.With(new ApplicationDetailsEnricher())`
+
+## Serilog Extras Overview
+- Serilog.Extras.AppSettings Nuget - web.config, app.config
+- Serilog.Extras.Web Nuget - ASP.NET enrichers, custom HttpModule
+- Serilog.Extras.Timing Nuget - time blocks of code - [Information]beginning..., [Inforamtion]completed..., [Warning]Took longer than expected...
+
+## Debugging Configuration Problems
+- enable Serilog debugging output with `Serilog.Debugging.SelfLog.Out = Console.Out;  //logs Serilog errors to console`
