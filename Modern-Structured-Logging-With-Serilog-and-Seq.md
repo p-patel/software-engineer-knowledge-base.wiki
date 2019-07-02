@@ -54,4 +54,28 @@ Log.Logger.Information("Added user");
 - storing collections and objects: IEnumerable, Dictionary<string, int> (where dictionary key must be a scalar type); objects that is not a scalar type or supported collection type will be logged using the `.ToString()` representation of the object
 - retaining object structure: use destructuring operator (individual properties of the class will be stored) `Log.Information("Color is: {@Color}", faveColor);`
 
-## 
+## Simple Scalar Values
+- Log string uses named properties e.g. `{UserAge}`
+- scalar types include int, string, datetime, guid
+
+## Collections and Objects
+- collections are enumerated and logged (ensure key in a Dictionary is a scalar type)
+- objects are stored using `ToString()` which can be over-ridden (alternatively use destructuring operator)
+
+## Destructured Objects
+- syntax `{@Color}` in log format string which will destructure the object type into its properties which will be queryable when stored in a compatible sink
+- can specifying destructuring in logger configuration e.g. `new LoggerConfiguration().Destructure.ByTransforming<Color>(x => new {x.Red, x.Green}).WriteTo.Console().CreateLogger();`
+
+## Provided Logging Sinks
+- Sinks are a place to store log messages
+- Examples: azure table storage, console, couchdb, elasticsearch, file/rollingfile, log4net, mongodb, seq, windows event log etc. (file sinks, on-premise service or hosted service)
+
+## Writing and Querying Structured Log Data With RavenDB
+- install RavenDB Serilog sink Nuget package and dependencies
+- configure and initialise RavenDB `DocumentStore`
+- configure Serilog logger `ILogger logger = new LoggerConfiguration().WriteTo.RavenDB(logDocumentStore);`
+- example log `Log.Information("Added user {@NewUser}", userToAdd);`
+- logged data is now queryable in RavenDB
+
+## Module Summary
+- 
