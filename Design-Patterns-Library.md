@@ -170,8 +170,8 @@ Director "has a" Builder. Concrete Builder "is a" Builder. Concrete Builder "bui
 
 # Chain of Responsibility
 ## Introduction
-- 
-
+- Decouple sender of a message from the receiver
+- Is an ordered list of message handlers.  The sender sends the message to the first handler which handles the message or passes the message to the next message handler. The message is passed down an ordered list of handlers until a handler can handle the message.
 
 
 
