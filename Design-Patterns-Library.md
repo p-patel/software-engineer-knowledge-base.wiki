@@ -171,10 +171,11 @@ Director "has a" Builder. Concrete Builder "is a" Builder. Concrete Builder "bui
 # Chain of Responsibility
 ## Introduction
 - Decouple sender of a message from the receiver
-- Is an ordered list of message handlers.  The sender sends the message to the first handler which handles the message or passes the message to the next message handler. The message is passed down an ordered list of handlers until a handler can handle the message.
+- An ordered list of message handlers. The sender sends the message to the first handler which handles the message or passes it to the next message handler in the chain. The message is passed down the ordered chain of handlers until a handler can handle the message.  The first handler that can handle the message does so.  Each handler is only aware of the next handler.  The sender does not know who received the message.  The order of the handler list matters.
 
-
-
+## Traditional Usage
+- `Client` class uses a `IMessageHandler` interface. Concrete handler classes implement `IMessageHandler`
+- Client and handlers form an ordered chain
 
 
 
