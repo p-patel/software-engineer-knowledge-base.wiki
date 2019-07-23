@@ -4,7 +4,7 @@ Multi-Tenant Deployment Pattern
 
 ## Tenant-specific Variables
 ### Tenant-provided Variable Values
-- Tenant-provided variables are not snapshotted 
+- Tenant-provided variables are not snapshotted (create tenants without creating a new release)
 - Enables new tenants to be added at any time without creating a new release
 - Changes you make to tenant-variables will take immediate effect.
 - Common Variables (remain constant across all projects and environments for this tenant)
