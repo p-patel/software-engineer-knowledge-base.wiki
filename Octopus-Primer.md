@@ -5,6 +5,7 @@ Manages software projects. Must define deployment steps, configuration variables
 * projects
 * environments
 * lifecycles
+* channels
 * variables
 * deploying applications
 * releases - snapshots deployment process and current-state of the project-variables (but not tenant-variables)
