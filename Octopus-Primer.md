@@ -5,7 +5,7 @@ Manages software projects. Must define deployment steps, configuration variables
 * projects
 * environments
 * lifecycles
-* channels
+* channels - https://octopus.com/docs/deployment-process/channels
 * variables
 * deploying applications
 * releases - snapshots deployment process and current-state of the project-variables (but not tenant-variables)
