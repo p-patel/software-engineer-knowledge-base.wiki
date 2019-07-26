@@ -87,6 +87,35 @@ https://app.pluralsight.com/library/courses/dotnet-core-building-cross-platform-
 - use dotnet-apiport (command line tool) to scan a DLL to analyse whether it is compatible
 
 ## Extracting Links With HtmlAgilityPack
-- 
+- use HtmlAgilityPack to return links from specified webpage as IEnumerable and write to screen
+
+## Adding Packages in the Project File or with the dotnet CLI
+- Use package manager in VS.NET
+- Manually add <PackageReference> to .csproj file
+- Use `dotnet [add|remove]` to add packages from CLI (similar to `npm install`)
+
+## Running the Latest Code on Other Platforms
+- on Windows using CLI `dotnet run`
+- on Mac using CLI `dotnet run`
+- this approach is distributing source code and building on each platform
+
+# Publishing to Multiple Platforms
+## Introduction
+- Distributing compiled apps to run and test across target platforms
+- Setting up CI to automate testing
+- Writing unit tests to gain confidence
+
+## Deployment Options
+- Framework-dependent deployment, Self contained deployment, Image deployment
+- Use `dotnet publish`
+- Framework dependent deployment - publish once, run anywhere
+- Self contained deployment - different self contained deployment for each platform that contains platform-specific run-time
+- Image deployment - different image for each platform (requires no pre-requisites on target machine except container)
+
+## dotnet publish to Create a Framework Dependent Deployment
+- `dotnet restore', `dotnet build`, `dotnet run` - build is for use to build app for testing purposes on the same machine, e.g. *.runtimeconfig.dev.json contains a machine-specific path to the local package cache
+- `dotnet publish` to deploy to a different computer and cross-platform, which creates a '\publish` folder and contains all dependencies rather than configuration containing a path to the local package cache
+
+## Diff dotnet build vs. dotnet publish Output
 
 
