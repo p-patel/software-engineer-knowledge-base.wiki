@@ -113,7 +113,7 @@ https://app.pluralsight.com/library/courses/dotnet-core-building-cross-platform-
 - Image deployment - different image for each platform (requires no pre-requisites on target machine except container)
 
 ## dotnet publish to Create a Framework Dependent Deployment
-- `dotnet restore', `dotnet build`, `dotnet run` - build is for use to build app for testing purposes on the same machine, e.g. *.runtimeconfig.dev.json contains a machine-specific path to the local package cache
+- `dotnet restore`, `dotnet build`, `dotnet run` - build is for use to build app for testing purposes on the same machine, e.g. *.runtimeconfig.dev.json contains a machine-specific path to the local package cache
 - `dotnet publish` to deploy to a different computer and cross-platform, which creates a '\publish` folder and contains all dependencies rather than configuration containing a path to the local package cache
 
 ## Diff dotnet build vs. dotnet publish Output
