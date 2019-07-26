@@ -60,8 +60,33 @@ https://app.pluralsight.com/library/courses/dotnet-core-building-cross-platform-
 - **Windows containers** see Nano Server and Server Core which can be used with a Windows container
 
 ## You Can Work With Both An IDE and the dotnet CLI
-- dotnet CLI was originally built to work with `project.json` file, but since being replaced with the new `.csproj` file it mostly just 'shells' out to MSBuild
+- dotnet CLI was originally built to work with `project.json`, but since being replaced with the new `.csproj` file it mostly now just 'shells' out to MSBuild
+- SDKs used by VS.NET/VS Code work directly with MSBuild, dotnet CLI can be used by other editors/IDEs or can be used directly
+- The SDK provides core functionality needed by .NET core projects - MSBuild tasks and project templates - used by VisualStudio and CLI
 
+## Creating a Solution File with Visual Studio
+- You can open the project created above in VS.NET and save the solution file which can then be opened by e.g. VS.NET for Mac
 
+## You Can Create Projects with an IDE Too
+- You can use the editor to create .NET Core projects, although there appear to be more options available when using the CLI (which has been been developed more in the open with it being open source)
+
+## Finding an API to Make a Web Request
+- Use https://apisof.net to find APIs and their framework compatibility or use .NET Core API Reference or use https://packagesearch.azurewebsites.net
+
+## Using an API Bundled with .NET Core to Make Web Requests
+- Can check Dependencies in VS.NET to ensure required package is already included or add it if required
+- VS.NET will use SDK to build and then run app
+
+## Is This NuGet Package Compatible with .NET Core?
+- Search for NuGet packages on https://www.nuget.org
+- Best Case - package supports .NET Standard
+- Can also use PackageTargetFallback to use .NET Framework packages if it is known to work with .NET Core (test!)
+- Use a fork that supports .NET Standard (or .NET Core)
+- Create own fork if one doesn't exist
+- .NET Standard 2.0 - compatible with .NET Framework packages! (provides support for full BCL) - see https://devblogs.microsoft.com/dotnet/introducing-net-standard/. .NET Standard 2 provides a compatiblity shim for .NET Framework binaries
+- use dotnet-apiport (command line tool) to scan a DLL to analyse whether it is compatible
+
+## Extracting Links With HtmlAgilityPack
+- 
 
 
