@@ -117,5 +117,47 @@ https://app.pluralsight.com/library/courses/dotnet-core-building-cross-platform-
 - `dotnet publish` to deploy to a different computer and cross-platform, which creates a '\publish` folder and contains all dependencies rather than configuration containing a path to the local package cache
 
 ## Diff dotnet build vs. dotnet publish Output
+- use a diff tool to compare build output dir with publish output dir (publish dir contains additional dependencies rather than relying on them being cached and available locally)
+
+## FDD to Windows
+- `dotnet <filename>` in a copy of the publish directory on Windows will run the app.  Note this requires the .NET Core runtime to be available on the target machine
+
+## FDD to Linux via Docker
+...
+
+
+# Automated Testing Across Platforms
+## Creating a Test Project
+- `dotnet new -t xunittest` create a test project
+
+## Adding a dotnet new Project to a Solution
+- add project to solution from within VS.NET
+
+## Where I See An Opportunity to Benefit from Automated Testing
+- add tests around the links retrieval code in `LinkChecker`
+
+## Project References Are Much More Concise
+- no longer contain GUID in the .csproject file
+
+## dotnet add - To Add a Project Reference
+- `dotnet add reference <.csproj file>` add a project reference to a project using the CLI
+- also use to add nuget packages
+
+## Running Tests in Your IDE and Platform of Choice
+- run tests using VS.NET
+
+## dotnet test to Execute Tests on Multiple Platforms
+- run test using CLI `dotnet test` from within test project dir
+
+## How Much Testing Making Sense Per Platform
+- decide platforms to be supported
+- **Platform Agnostic**
+- creating .NET Standard libraries means it should be platform agnostic
+- Your Code: develop on preferred runtime, CI on production runtime
+- Not Your Code: smoke test production runtime
+- **Platform Specific (e.g. reading files)**
+- Your Code: develop & CI on targeted runtime
+- Not Your Code: if not well tested - treat as your code; otherwise smoke test production runtimes
+
 
 
