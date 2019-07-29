@@ -159,5 +159,12 @@ https://app.pluralsight.com/library/courses/dotnet-core-building-cross-platform-
 - Your Code: develop & CI on targeted runtime
 - Not Your Code: if not well tested - treat as your code; otherwise smoke test production runtimes
 
+# Working With Files
+## Introduction
+- Working with files with cross-platform .NET Core apps
 
+## The System.IO namespace
+-
+
+## Getting a Temporary Filename
 
