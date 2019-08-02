@@ -177,3 +177,10 @@ https://app.pluralsight.com/library/courses/dotnet-core-building-cross-platform-
 
 ## Cross-platform SQL Based Migrations with Flyway
 - Flyway - see Wes Higbee's Flyway courses on PluralSight
+
+## Configuring the Connection String
+- See Configuring a DbContext - https://docs.microsoft.com/en-us/ef/core/miscellaneous/configuring-dbcontext
+
+# You Do Not Need an IRepository
+- Unit test, integration test (with in-memory db) and smoke tests
+- You are not going to swap out your ORM or DB overnight!
