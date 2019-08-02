@@ -168,3 +168,9 @@ https://app.pluralsight.com/library/courses/dotnet-core-building-cross-platform-
 
 ## Getting a Temporary Filename
 
+
+
+# Writing to Databases
+
+## There are plenty of third party ORMs too
+- see https://devblogs.microsoft.com/dotnet/net-core-data-access/
