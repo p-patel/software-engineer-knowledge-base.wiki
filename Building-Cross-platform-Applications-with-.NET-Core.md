@@ -174,3 +174,6 @@ https://app.pluralsight.com/library/courses/dotnet-core-building-cross-platform-
 
 ## There are plenty of third party ORMs too
 - see https://devblogs.microsoft.com/dotnet/net-core-data-access/
+
+## Cross-platform SQL Based Migrations with Flyway
+- Flyway - see Wes Higbee's Flyway courses on PluralSight
