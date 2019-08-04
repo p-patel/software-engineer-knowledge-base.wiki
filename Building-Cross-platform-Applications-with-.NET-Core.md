@@ -169,9 +169,7 @@ https://app.pluralsight.com/library/courses/dotnet-core-building-cross-platform-
 ## Getting a Temporary Filename
 
 
-
 # Writing to Databases
-
 ## There are plenty of third party ORMs too
 - see https://devblogs.microsoft.com/dotnet/net-core-data-access/
 
@@ -181,6 +179,24 @@ https://app.pluralsight.com/library/courses/dotnet-core-building-cross-platform-
 ## Configuring the Connection String
 - See Configuring a DbContext - https://docs.microsoft.com/en-us/ef/core/miscellaneous/configuring-dbcontext
 
-# You Do Not Need an IRepository
+## You Do Not Need an IRepository
 - Unit test, integration test (with in-memory db) and smoke tests
 - You are not going to swap out your ORM or DB overnight!
+
+# Injecting Dependencies
+## Sharing a Single LoggerFactory
+- The existing application logging and Hangfire logging currently use different LoggerFactory instances which is why Hangfire logs are not currently being logged.  They need to be configured to use the same LoggerFactory
+
+## Telling ASP.NET Core to Use Your LoggerFactory
+- use `WebHostBuilder().UseLoggerFactory(loggerFactory)` to specify an existing ILoggerFactory for the web host to use. This LoggerFactory will then be used by all services for logging.
+## How to Explicitly Access Services Like ILoggerFactory
+- How does ASP.NET Core/Hangfire get access to ILoggerFactory instance?
+- `.AddSingleton()`, `.AddTransient()`, `.AddScoped()` - register services in the `ServiceCollection`
+- `var loggerFactory = host.Services.GetService<ILoggerFactory>();` - get a registered service
+## Looking at Registered Services
+- in `Startup` class, `ConfigureServices(IServiceCollection services)` method - view registered services
+- see Hangfire's `AddHangfire()` method to see the services it registers
+## Resolving Other Services like Logger of T
+- `host.Services.GetService<JobActivator>()`, `host.Services.GetService<ILogger<Program>>()` - resolve a service by type
+- when a framework integrates with dependency injection there will be a `XYZServiceCollectionExtensions` class as a naming convention
+
