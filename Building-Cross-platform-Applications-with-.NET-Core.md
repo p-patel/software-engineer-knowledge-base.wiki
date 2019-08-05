@@ -183,6 +183,12 @@ https://app.pluralsight.com/library/courses/dotnet-core-building-cross-platform-
 - Unit test, integration test (with in-memory db) and smoke tests
 - You are not going to swap out your ORM or DB overnight!
 
+# Building and Deploying Services
+## Introduction
+- Building a service that runs in the background
+
+## Adding Hangfire for Background Jobs
+
 # Injecting Dependencies
 ## Sharing a Single LoggerFactory
 - The existing application logging and Hangfire logging currently use different LoggerFactory instances which is why Hangfire logs are not currently being logged.  They need to be configured to use the same LoggerFactory
