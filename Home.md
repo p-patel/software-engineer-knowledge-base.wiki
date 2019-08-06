@@ -33,6 +33,7 @@ Cassandra
 * ES5
 * ES6
 * Paradigms - Functional
+* Async - callbacks, promises
 * TypeScript
 * Babel
 * Webpack
