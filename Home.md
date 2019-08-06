@@ -17,8 +17,8 @@
 ### GraphQL
 ### Golang
 ### Messaging Systems
-RabbitMQ
-Kafka
+* RabbitMQ
+* Kafka
 	
 ### Zookeeper
 
