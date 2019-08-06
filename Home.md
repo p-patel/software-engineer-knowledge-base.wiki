@@ -1,1 +1,60 @@
-Welcome to the software-engineer-knowledge-base wiki!
+# Tech Stack Map
+
+## AWS
+* EC2
+* S3
+
+## Server-Side
+### Docker
+### Linux
+### Microsoft
+* .NET
+* .NET Core
+* ASP.NET
+* MVC
+* IIS
+
+### GraphQL
+### Golang
+### Messaging Systems
+RabbitMQ
+Kafka
+	
+### Zookeeper
+
+### DBs
+SQL Server
+Cassandra
+	
+### Druid
+
+## Client-Side
+### JavaScript
+* ES5
+* ES6
+* Paradigms - Functional
+* TypeScript
+* Babel
+* Webpack
+* Node.js
+* React - JSX
+* Angular - Angular.js, Angular 7
+
+## Mobile
+### React Native
+
+## Logging & Monitoring
+### ELK stack
+### Graylog
+### Icinga
+
+## CI/CD tooling
+### Cake
+### TeamCity
+### Octopus
+### Spinnaker
+### Terraform
+
+
+
+
