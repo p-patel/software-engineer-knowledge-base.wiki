@@ -6,6 +6,7 @@
 
 ## Server-Side
 ### Docker
+- https://app.pluralsight.com/library/courses/modernizing-dotnet-framework-apps-docker/table-of-contents
 ### Linux
 ### Microsoft
 * .NET
