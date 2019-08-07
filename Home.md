@@ -13,6 +13,7 @@
 * ASP.NET
 * MVC
 * IIS
+* NUnit, XUnit
 
 ### GraphQL
 ### Golang
@@ -40,6 +41,7 @@ Cassandra
 * Node.js
 * React - JSX
 * Angular - Angular.js, Angular 7
+* Jasmine, Spies
 
 ## Mobile
 ### React Native
