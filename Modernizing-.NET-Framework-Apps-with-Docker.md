@@ -53,3 +53,13 @@
 ## Module Summary
 - Image2Docker for apps in 'maintenance mode', an open-source Powershell module (requires no app source code!)
 
+# Running SQL Server Databases in Containers
+## Introducing SQL Server Containers on Windows
+- Database is often a bottleneck in app development - updates and deployments are often handled outside of the usual app build and deployment processes
+- SQL Server can be containerised to spin up dev dbs and to deploy production dbs
+- To persist data, Docker is configured with volumes for persistance so that short-lived SQL containers still persist db data
+- A SQL Server dockerfile can be used to produce an image to deploy a consistent, reproducible db using a consistent process
+
+## Packagin Database Schemas into Docker Images
+- Using `mssql-server-windows-express` image which comes with a production licence
+- 
