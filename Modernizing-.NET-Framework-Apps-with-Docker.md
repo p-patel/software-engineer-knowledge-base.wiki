@@ -20,4 +20,36 @@
 - Initially using existing MSI
 
 ## Packaging .NET Apps in Docker Using MSIs
+* Core project: logging
+* Model project: entity models
+* Web project: MVC web app
+* Setup project: Uses WXS to generate the MSI
+- Build uses WXS to produce MSI which deploys all directories, files and IIS website for the app.  MSI will be used in Docker file
+- Docker is a text file that specifies steps to package an app
+- `FROM microsoft/aspnet:windowservercore` - specifies a Docker image with Windows Server Core, IIS and ASP.NET already configured
+- `COPY output/SignUp.msi .` - copies local file to Docker instance
+- `RUN powershell Start-Process .\Signup.msi - Wait` - runs MSI installer and waits for completion before Docker moves on  
+- Docker will package the app from this file, packaging it called 'building an image'
+
+## Running ASP.NET Web Apps in Windows Containers
+- `docker image build --tag webinar-app:v1 .` - generates an image with a tag and using the input files in the current dir
+- a Docker image is a portable unit that is sharable (need Windows Server or Windows 10 with Docker to run Windows containers)
+- `docker container run --detach --publish 80 webinar-app:v1` runs a container in the background as a service routing traffic from the host's specified port to the container using the specified docker image
+- `docker container ls` lists all running containers
+- `docker container inspect 415` displays information about the specified container with id beginning '415'
+- browse to container's ip address to view the web app
+
+## Limitations Using MSIs to Build Docker Images
+- Installation and configuration is opaque, hidden within the MSI file (e.g. port the app listens on, the path it is installed to etc.)
+- Alternative is to use a container to build and package the app from source using XCOPY:
+1. Use a container to compile & publish the app from source
+2. Deploy the published app to create a docker image
+- Produces a more comprehensive Docker file that describes how to build and package the app
+
+## Compiling .NET Apps from Source in Docker Containers
 - 
+
+
+## Module Summary
+- Image2Docker for apps in 'maintenance mode', an open-source Powershell module (requires no app source code!)
+
