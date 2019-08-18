@@ -1,3 +1,5 @@
+See other Elton Stoneman courses!
+
 # Packaging ASP.NET Apps for Docker
 ## Introducing App Modernization with Docker on Windows
 - Containerise ASP.NET apps using Docker (Windows containers)
@@ -60,6 +62,77 @@
 - To persist data, Docker is configured with volumes for persistance so that short-lived SQL containers still persist db data
 - A SQL Server dockerfile can be used to produce an image to deploy a consistent, reproducible db using a consistent process
 
-## Packagin Database Schemas into Docker Images
+## Packaging Database Schemas into Docker Images
 - Using `mssql-server-windows-express` image which comes with a production licence
+
+## Building SQL Server Data Tools Projects in Containers
+- Db project contains schema objects and post-deployment scripts
+- Project is configured to build a DACPAC with version 1.0.0.0
+- Create a db folder in the src code's docker folder db containing a Dockerfile
 - 
+```
+# escape=`
+FROM sixeyed/msbuild:netfx-4.5.2-ssdt AS builder
+
+WORKDIR C:\src\Signup.Database
+COPY src\SignUp.Database .
+RUN msbuild SignUp.Database.sqlproj `
+    /p:SQLDBExtensionsRefPath="C:\Microsoft.Data.Tools.Msbuild.10.0.61025\...
+    /p:SqlServerRedistPath="C:\Microsoft.Data.Tools.Msbuild.10.0.61025\lib\...
+```
+- `docker image build -t webinar-db:v1 -f .\docker\db\Dockerfile .` - builds Docker image, finishing with the generated DACPAC
+
+## Packaging SQL Server DACPACs with multi-stage Builds
+- Packaging the DACPAC in the Docker image enables both disposable dbs and persistent dbs with schema upgrades
+- 
+
+TODO: ...
+
+# Adding Self-service Analytics with Elasticsearch and Kibana
+
+TODO: ...
+
+## Building the Document Index Message Handler
+- Console app that will subscribe to existing customer signup event and add save data as documents in Elasticsearch
+- methods created to create the Elasticsearch index and to add documents to this index
+- view model created to define the 'Viewer' document object
+- queue group enables support for multiple Docker instances of the message handler
+
+## Packaging the Index Message Handler as a Docker Image
+-  Dockerfile:
+Build Image:
+* nuget restore step
+* build console app project
+App Image:
+* create app image based on `microsoft/windowsservercore` image
+* configure NAT address and elasticsearch address as ENV variables
+* set `CMD` command to execute console app
+* copy the console app to the deployment folder
+- Build Docker image
+- PowerShell script created to run all required containers in the correct order to launch the system (better approaches will be covered later)
+- ports only published for containers that need to be accessed outside of Docker, all other containers can only be accessed from within the Docker environment as a Docker security feature
+- Configure the 'viewers' elasticsearch  index in Kibana to query the Viewer documents
+- Creating a rich Kibana dashboard will be covered later
+
+## Running the Analytics Components in Containers
+- A container-based architecture means individual components can be scaled up/down as required in response to demand
+- Introducing an async, message based system allows the introduction a new feature such as the Index handler to publish documents to elasticsearch to be compoleted with zero-downtime of the existing system as it only requires the new containers that subscribe to the existing message to be spun up.  It also requires no regression testing of the existing system as it remains unchanged, just test and deploy the new feature to production!
+- Docker can be used for fast, automated end-to-end testing of a system (to be covered next)
+
+## End-to-end Testing with SpecFlow in a Container
+- see PS course 'Executable Specifications: End-to-End Acceptance Testing with SpecFlow' by Elton Stoneman
+- Created a test project using SpecFlow that tests the behaviour of a customer completing the signup form
+- The Specflow tests run a headless browser in a console app to run the tests against the containerised system (using NUnit)
+- The E2E tests are built using the process established for other projects previously (build and output Docker images)
+- Kibana dashboards can be created and saved using visualisations that query documents in the elasticsearch index (this would be done against the prod elasticsearch instance!)
+
+## Module Summary
+- No official Docker images for Elasticsearch or Kibana that run on Windows, so Dockerfiles were created to build our own images, deploying from the public downloads of these apps (inc. verifying SHAs of downloads!)
+- Given the custom apps, offical Docker images for systems (e.g. NATs, SQL Server) and self-packaged app Docker images (e.g. elasticsearch, Kibana) we still have a consistent process for how all the apps are build and run!
+- Container also provides an easy way to run automated E2E testing of the system in isolation. E2E testing used to require effort to set up all the required components and ensure the required data was in the right initial state, but this is now all automated (run all the required containers and a new db container instance always starts up with the defined seed data
+- Previous modernisations covered two types of feature: performance and reporting. Next will cover third type: a UI features
+- UI feature allows PO's to quickly test changes to the UI without requiring development effort and a full release of the web app.  This is expensive if the web app release requires manual testing.
+- Next module will extract the Home page UI from the system and replace with a containerised CMS system
+
+# Providing Self-service Content Management with Umbraco
+TODO: ...
