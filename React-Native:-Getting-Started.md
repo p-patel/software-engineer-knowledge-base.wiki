@@ -52,6 +52,28 @@
 - Bypass app stores with dynamic updates
 
 # Configuring Your Environment
+## Overview
+- 
 
-- Expo app on physical device
-- Genymotion
+## Running Your App on Your Device
+- Install 'Expo Client' app on device, signup and signin
+- Use QR code or send app link to the device
+- Navigates to the dev app on the device
+- Live Reload - changes will be automatically updated on the device!
+
+## Connecting to Your App with Developer Tools
+- Shake the device to display the Expo main menu
+- 'Debug Remote JS' to debug the app on dev machine
+
+## Dealing with Errors and Warnings
+- Red error page on device: displays detailed error messages
+- Tap on warnings on device for more information
+
+## Summary
+- Check ReactNative.js docs for using a simlulator instead of an iOS device. Also see GenyMotion emulator for Android 
+- Use create-react-navtive-app Node.js to create app
+- Use Expo app on physical device. Provides dev tools
+
+# Creating Your First React Native Component
+## Getting Your First Component to Render
+- 
