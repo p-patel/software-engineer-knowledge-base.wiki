@@ -76,4 +76,8 @@
 
 # Creating Your First React Native Component
 ## Getting Your First Component to Render
+- A list based component, styling components, layout of components with Flexbox
+- Create a simple `EventList` component that contains a Text component
+
+## Binding to a List
 - 
