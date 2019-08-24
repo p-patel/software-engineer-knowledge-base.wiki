@@ -45,8 +45,18 @@ https://app.pluralsight.com/library/courses/react-js-getting-started/
 - Use jsdrops.com links to go to start of each step in this course
 - JSX JavaScript library
 - Babel - compiles JSX into JavaScript that is executed in the browser, e.g. `React.createElement()`
+- A simple function component - https://jscomplete.com/playground/rgs1.1
 
 ## Your First React Hooks
+- Using a React hook () - https://jscomplete.com/playground/rgs1.3
+
+## Your First One-way Data Flow
+- Data and functions flow in one drection: from parent component to child components
+- `props` is passed to every component and contains key/value pairs. The values can be data or a function
+- A Component design consideration is to only pass data/functions that the component should be concerned with (separaton of concerns)
+- When deciding where in a Component to define state, it should in the closest parent component containing all the child components that require access to the state
+
+## Components Reusability
 
 
 
