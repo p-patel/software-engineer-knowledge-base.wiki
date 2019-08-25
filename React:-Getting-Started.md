@@ -57,6 +57,44 @@ https://app.pluralsight.com/library/courses/react-js-getting-started/
 - When deciding where in a Component to define state, it should in the closest parent component containing all the child components that require access to the state
 
 ## Components Reusability
+- Button component refactored for reusability
+- https://jscomplete.com/playground/rgs1.6
+
+## Tree Reconciliation in Action
+- jsdrops.com/rgs1.7
+- Compare two identical HTML nodes created using inline HTML vs created using `ReactDOM.render()`
+- The HTML generated using React only updates changes in the DOM instead of regenerating the whole DOM node.  This is done by React by comparing the previous and new versions of the virtual DOM for differences
+- This can be seen in the browser in that the input text cannot be entered into between updates as the whole DOM node is regenerated and secondly by monitoring the changes to the HTML document in Developer Tools - the whole `<div>` can be seen to be changing for the inline HTML but only the `<pre>` tag containing the datetime is changing in the React generated DOM node.  This is a more efficient way to update the DOM with changes and also uses a simple declarative style of programming to handle the updates rather than having to add imperative code to the inline HTML to calculate deltas.
+
+## Wrap Up
+- A React app is a set of reusable components
+- Components are like functions that take in input and state and output an interface in the form of a React element
+- React DOM library renders React elements and re-renders them automatically when their in-memory state changes
+- Component markup is written using the React JavaScript API. For ease this virtual DOM is specified using JSX rather than using the React JavaScript API directly, which is then compiled into the React JavaScript API which is what is actually delivered to the browser
+- Props and State - `(props) => {}`; `[val, setVal] = useState(initialVal)`; immutable props, mutable state
+- `ReactDOM.render()` - mounts React component in a browser
+- React events (onClick, onSubmit, ...)
+- Function and class components
+
+# Modern JavaScript Crash Course
+## ECMAScript and TC39
+- https://jscomplete.com/learn-javascript
+- https://jscomplete.com/learn
+
+## Variables and Block Scopes
+- `{{{}}}` - valid JS, nested block scopes
+- `{ } - block scopes, c.f. function scopes. variables defined in a block scope are accessible outside of the block.  Variables defined in a function scope are **not** accessible outside of the function scope
+- using `let` to declare variables instead limits access to the block in which it is defined
+- nested block scopes can be used to limit access to `let` and `const` -defined values within in each scope 
+- `const` ensures immutable **reference**; NB. values of reference types (like arrays, objects) are still mutable!
+
+## Arrow Functions
+- 
+
+
+
+
+
 
 
 
