@@ -92,10 +92,30 @@ https://app.pluralsight.com/library/courses/react-js-getting-started/
 - 
 
 
+# Setting up a Development Environment
+## Introduction
+- Requires multiple tools 
+- Requires development, test and production environment
+- Different renderers - DOM, SSR
 
+## Create React App
+- Requires Node.js as CRA is a npm package - Windows installer / Mac Homebrew
+- install CRA using `npm` or `npx`
+- `npm start` runs newly created React app
+- `npm run eject` - copies all configuration and scripts used by CRA tool permanently to local app
 
+## Installing Environment Dependencies
+- http://jscomplete.com/reactful - guide to creating own JavaScript development environment
+- `npm i express` - web server for SSR
+- `npm i react react-dom` - React and React DOM libraries
+- `npm i webpack webpack-cli` - module bundler - ships all modules in a single bundle (as browsers are currently unable to work with multiple modules)
+- `npm i babel-loader @babel/core @babel/node @babel/preset-env @babel/preset-react` - compiles JSX to React API calls
 
+### Development Dependencies
+- `npm i -D nodemon` - auto restarts Node after Node changes
+- `npm i -D eslint babel-eslint eslint-plugin-react`
 
+## Configuring Your Own Environment
 
 
 
