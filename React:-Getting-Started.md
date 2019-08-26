@@ -116,6 +116,30 @@ https://app.pluralsight.com/library/courses/react-js-getting-started/
 - `npm i -D eslint babel-eslint eslint-plugin-react`
 
 ## Configuring Your Own Environment
+- eslintrc.js - eslint configuration
+- `npm i -D jest babel-jest react-test-renderer` - Jest tests for React
+- Prettier - configure to work with ESLint
+- Initial directory Structure
+- babel.config.js - babel configuration
+- webpack.config.js - webpack configuration
+- package.json - add tasks under scripts section, e.g. tests, run web server, create bundle
+- test with a sample application! App.js, src\index.js, src\server\server.js - see github repo jscomplete/rgs-template
+- `npm run dev-server` and `npm run dev-bundle`
+
+## Reactful
+- http://jscomplete.com/reactful
+- `npx reactful star-match` - barebones app, ejected by default, configuration flat and ready to configure
+- `npm start` - runs webpack AND server
+...
+
+## Structuring Component Files
+- One file per component (will need to import dependences and export component per file)
+
+## What's Next
+- Official React docs
+- 'Advanced React.js' by Samer Buna
+- http://jscomplete.com/react-beyond-basics
+- GraphQL - http://jscomplete.com/why-graphql
 
 
 
