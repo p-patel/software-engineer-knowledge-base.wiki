@@ -48,7 +48,7 @@ https://app.pluralsight.com/library/courses/react-js-getting-started/
 - A simple function component - https://jscomplete.com/playground/rgs1.1
 
 ## Your First React Hooks
-- Using a React hook () - https://jscomplete.com/playground/rgs1.3
+- `const [counter, setCounter] = useState(5);` using a React hook (function components) - https://jscomplete.com/playground/rgs1.3
 
 ## Your First One-way Data Flow
 - Data and functions flow in one drection: from parent component to child components
