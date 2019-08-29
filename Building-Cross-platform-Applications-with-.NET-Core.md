@@ -206,3 +206,30 @@ https://app.pluralsight.com/library/courses/dotnet-core-building-cross-platform-
 - `host.Services.GetService<JobActivator>()`, `host.Services.GetService<ILogger<Program>>()` - resolve a service by type
 - when a framework integrates with dependency injection there will be a `XYZServiceCollectionExtensions` class as a naming convention
 
+...
+
+# Injecting Dependencies
+## Introduction
+- A framework (like previous logging and configuration)
+
+## Sharing a Single LoggerFactory
+- Use DI to share a single LoggerFactory across an application
+- Asp.NET Core builder class will use LoggerFactory passed to it in `WebHostBuilder().UseLoggerFactory()` or otherwise create a LoggerFactory
+
+## How to Explicitly Access Services like ILoggerFactory
+- `services` is just a collection of services registered in the DI container
+- `host.Services.GetService<ILoggerFactory>();` gets `ILoggerFactory` instance
+
+## Looking at Registered Services
+- step over configuration in `ConfigureServices()` method of ASP.NET Core app in `Startup.cs` to see services being registered
+- e.g. `LoggingServiceCollectionExtensions.AddLogging()` registers for `ILoggerFactory` and `typeof(ILogger<>)` dependencies
+
+## Fulfiling Dependencies of Dependencies
+- DI framework will fulfil dependencies of dependencies as required during construction
+
+## The Three Components of Service Registration
+- 3 components of service registration: service type, implementation (instance, type or factory) and lifetime (singleton, scoped (scope can be defined but is commonly a web request in an ASP.NET Core web app) and transient)
+
+
+
+
