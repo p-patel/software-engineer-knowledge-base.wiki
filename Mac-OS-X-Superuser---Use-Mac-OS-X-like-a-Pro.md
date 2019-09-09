@@ -22,7 +22,18 @@ https://fanatics.udemy.com/course/how-to-use-mac-os-x/
 - 'Command + ~' to cycle between windows in a desktop
 # Basic Key Combinations for Common Tasks
 ## Manipulating Docs - Create, Close and Cancel Saves Instantly
-- 
+- 'Command + N' - new document
+- 'Command + Q' / 'Command + W' to close app / close window 
+- 'Command + Backspace' to cancel saving doc on closing
+- 'Command + S' to save document
+## How to Manipulate Text on OS X
+- Double-click / 'Command + A' to select all text
+- 'Command + X' / 'Command + V' / 'Command + C' for cut, paste, copy
+- 'Command + Z' / 'Command + Shift + Z' undo / redo
+- 'Command + F' find text
+- 'Command + O' open file
+## Advanced Text Manipulation and Navigation on OS X
+
 
 
 
