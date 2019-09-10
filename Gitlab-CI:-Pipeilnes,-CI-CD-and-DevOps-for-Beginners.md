@@ -17,4 +17,16 @@ https://buildmedia.readthedocs.org/media/pdf/gitlab-ci-course-notes/latest/gitla
 - Add an SSH key to the project to push changes remotely to the rep
 
 ## Gitlab Architecture
-- 
+- Gitlab server, Gitlab runners (provides scalability)
+
+# Basic CI/CD workflow with Gitlab CI
+## Building the project locally
+- `gatsby build` Gatsby production build - generates JavaScript, minify files
+- automate this step using Gitlab
+
+## Short introduction to images and Docker
+- n
+
+
+
+
