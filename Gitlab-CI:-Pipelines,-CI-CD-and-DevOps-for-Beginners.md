@@ -299,6 +299,16 @@ Please let me know how did you like it, if you feel you have learned something n
 - environment similarly defined for production env
 - Operations | Environments to view defined environments
 
+## Defining variables
+- Define in Gitlab in the same way as the env vars were defined earlier
+- variables can be defined globally or locally within a job as suitable
+```variables:
+    STAGING_DOMAIN: instazone-staging.surge.sh
+    PRODUCTION_DOMAIN: instazone.surge.sh
+```
+- `url: http://$STAGING_DOMAIN` using variable
 
+## Manual deployments / Manually triggering jobs
+- 
 
 
