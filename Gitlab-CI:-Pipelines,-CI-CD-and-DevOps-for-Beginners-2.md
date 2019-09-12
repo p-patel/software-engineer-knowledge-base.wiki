@@ -2,9 +2,11 @@
 - Create feature branch (e.g. new title), commit new title change, submit MR (inc. optionally delete source branch)
 - Select 'Merge when pipeline succeeds'
 - On merge, master branch pipeline will run
-- ````only:
+```
+only:
     - master 
-    - merge_requests```
+    - merge_requests
+```
 Marks jobs for the build & test stages (make it explicit which cases/branches the job will be executed
 
 ## Assignment: Working with Merge Requests 
@@ -57,9 +59,7 @@ Why cannot this Merge Request be merged?
 
 == Making a small change ==
 
-Clone the repository and make a new br
-
-anch.
+Clone the repository and make a new branch.
 
 Inside the branch implement a small feature, whatever you like.
 
@@ -94,7 +94,8 @@ Please let me know how did you like it, if you feel you have learned something n
 - To deploy a branch to an environment we need another environment 'review'
 - Working with multiple branches at a time we need to dynamically create envs for each branch to review the changes made, optionally run additional tests and reviewed by non-developers (e.g. testers, PO/PM, domain experts etc.)
 - create 'deploy review' stage
-- ```deploy review:
+```
+deploy review:
   stage: deploy review
   only:
     - merge_requests
