@@ -113,6 +113,8 @@ Please let me know how did you like it, if you feel you have learned something n
 - ```
 stop review:
   stage: deploy reviewer
+  only:
+    - merge_requests
   variables:
     GIT_STRATEGY: none
     script:
@@ -130,6 +132,34 @@ deploy review:
     on_stop: stop review
     ...
 ```
+- stop review is triggered on merge
+- `when: manual` also allows Gitlab to trigger the job
+- `GIT_STRATEGY: none` prevents a git checkout
+
+## before_script & after_script configuration
+- `before_script` runs before the normal script block
+- can be defined globally or locally within a specific job
+- ```
+...
+before_script:
+  - echo "Deployming to production"
+...
+```
+- use cases: install dependencies for a specific job, instead of muddying the `script:` block
+- `after_script` local dir has been set back to default, commands are executed in a separate context from `before_script` and `script`
+- https://docs.gitlab.com/ee/ci/yaml/#before_script-and-after_script
+
+## Recap & conclusion
+- MRs, environments, track version in each env
+- Env vars (inc. pre-defined env vars)
+- Caches, Docker images
+
+# YAML Basics
+## Overview
+- Understand existing pipelines from a YAML perspective
+- Important YAML language features
+## Understanding YAML
+
 
 
 
