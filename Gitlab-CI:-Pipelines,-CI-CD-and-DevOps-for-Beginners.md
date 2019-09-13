@@ -309,8 +309,30 @@ Please let me know how did you like it, if you feel you have learned something n
 - `url: http://$STAGING_DOMAIN` using variable
 
 ## Manual deployments / Manually triggering jobs
-- 
+- `when: manual` sets a job to only run when manually run from Gitlab (e.g. 'deploy production' job)
+- steps after the manual step still run automatically but may fail if reliant on the manual steps output (e.g. Production tests reliant on Deploy Production)
+- `allow_failure: false` on the 'deploy production' job does not run subsequent jobs until the manual job has been run
+- http://docs.gitlab.com/ee/ci/yaml/#allow_failure
+- http://docs.gitlab.com/ee/ci/yaml/#whenmanual
 
+## Merge requests - Using branches
+- Avoid breaking the master / an undeployable master branch
+- Ensures that CD is always possible
+- feature/task/bugfix branches, once completed it can be merged back into master
+- Branching models: e.g. GitFlow, just avoid using only one branch
+- ```only:
+  - master
+``` - add to a job to restrict job to particular branches
+- merges into a feature branch will then run a pipeline containing jobs relevant to feature branches
+
+## Merge requests - What is a Merge Request?
+- Visualise new changes that are about to be made in master
+- See the status of the pipeline for a specific branch
+- Give other developers to give their feedback regarding a feature/fix before it gets merged into master
+
+## Merge Requests - Configuring Gitlab
+- Settings | Repository - 'Protected branches' (includes option allow to push: no one)
+- Settings | General - 'Merge Requests' use Fast-forward merge for cleaner commit history, can enable 'Pipelines must succeed' and 'All discussions must be resolved'
 ...
 
 ## Merge requests - Your first merge request
