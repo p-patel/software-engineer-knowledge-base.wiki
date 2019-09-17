@@ -26,5 +26,13 @@ Stateless (functional components) vs. stateful (containers) components
 `npm i --save react-router-bootstrap` used to merge a Bootstrap nav with a React-router nav
 
 
+## Navigation Menu
+...
+
+## Creating the Not-Found Component
+`<Route path="*" component={NotFound} />`
+
+## How to use Redux in React Application
+
 
 
