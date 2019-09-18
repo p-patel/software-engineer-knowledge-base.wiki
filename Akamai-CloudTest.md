@@ -1,6 +1,9 @@
 
 https://www.akamai.com/uk/en/products/performance/cloudtest.jsp
 
+- https://learn.akamai.com/en-us/webhelp/cloudtest/cloudtest/GUID-4CC8340E-C278-406F-9DE2-05614E0DD10C.html
+- Architecture https://learn.akamai.com/en-us/webhelp/cloudtest/cloudtest/GUID-2F07BA57-B6C2-4951-A821-6C7ADB10CE0E.html
+
 
 - Web UI Testing vs Load Test Creation
 - https://learn.akamai.com/en-us/webhelp/cloudtest/cloudtest/GUID-4CC8340E-C278-406F-9DE2-05614E0DD10C.html
@@ -22,3 +25,15 @@ https://youtu.be/P8y-sSS0YcQ - demo
 - Compositions - load tests
 - Tracks - user flow (assign users, user cloud location)
 - Grids - deploy of grid (groups of servers) 
+
+- Message - the raw text or XML sent to a web service.  E.g. SOAP envelope or text sent to a JMS, REST, HTTP or XML-RPC service.
+- Test Clip - Messages are combined into Test Clips
+- Messages created from a target using the Available Targets list in the Test Clip Editor inherit the properties within that target
+- Targets, Target Types and Target Options:
+
+
+
+
+
+
+
