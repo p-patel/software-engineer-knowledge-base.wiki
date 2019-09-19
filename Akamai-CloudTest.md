@@ -31,8 +31,8 @@ https://youtu.be/P8y-sSS0YcQ - demo
 - Messages created from a target using the Available Targets list in the Test Clip Editor inherit the properties within that target
 - Targets, Target Types and Target Options:
 
-
-
+- Copy/paste between test clips:
+https://learn.akamai.com/en-us/webhelp/cloudtest/cloudtest/GUID-B69968AE-0125-496B-99BC-9FE4EAA7BC56.html
 
 
 
