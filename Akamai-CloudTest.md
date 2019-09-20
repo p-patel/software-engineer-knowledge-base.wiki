@@ -17,6 +17,8 @@ http://cdn.soasta.com/productresource/download/SOASTA_CloudTest_WebUI_Testing_Tu
 https://learn.akamai.com/en-us/webhelp/cloudtest/web-ui-testing-tutorial/GUID-1E3D59E9-AA14-4EEE-8608-197B52BBC5EE.html
 
 # Load Test Creation
+https://learn.akamai.com/en-us/webhelp/cloudtest/load-test-creation-tutorial/GUID-96813E58-C506-4B62-86D2-056A2EDB469A.html
+
 http://cdn.soasta.com/productresource/download/SOASTA_CloudTest_Load_Test_Creation_Tutorial.pdf
 https://learn.akamai.com/en-us/webhelp/cloudtest/load-test-creation-tutorial/GUID-96813E58-C506-4B62-86D2-056A2EDB469A.html
 
