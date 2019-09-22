@@ -71,6 +71,12 @@ To work with dates:
 npm i --save react-moment
 npm i --save moment
 ```
+`history.push('url')` react routing (consider using <Redirect> instead)
+
+## Displaying Owner Result
+- use `componentDidMount` in OwnerList to dispatch `onGetData' on mount to retrieve owner data from API
+- set `owners` array to <Owner> array using `this.props.data.map()`
+
 ## Lazy Content Loading
 - load components asynchronously
 
