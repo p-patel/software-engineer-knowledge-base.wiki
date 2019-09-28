@@ -37,6 +37,32 @@ https://youtu.be/P8y-sSS0YcQ - demo
 - Copy/paste between test clips:
 https://learn.akamai.com/en-us/webhelp/cloudtest/cloudtest/GUID-B69968AE-0125-496B-99BC-9FE4EAA7BC56.html
 
+## Grids
+https://learn.akamai.com/en-us/webhelp/cloudtest/cloudtest/GUID-666E8AD1-6E12-4840-8C9B-E98C4D817F5D.html
+https://learn.akamai.com/en-us/webhelp/cloudtest/cloudtest/GUID-09889069-24B6-41AB-9E0C-2BD548F09CB2.html
+https://blog.akamaideveloper.com/blog/2015/08/03/13-grid-management-best-practices/
+
+## Debugging 
+https://learn.akamai.com/en-us/webhelp/cloudtest/cloudtest/GUID-3F6185E7-B393-4912-8AA1-E59E2A178504.html
+
+## Scripts
+https://learn.akamai.com/en-us/webhelp/cloudtest/cloudtest/GUID-A974C87E-F397-4391-9F72-5127DF12DC88.html
+https://learn.akamai.com/en-us/webhelp/cloudtest/cloudtest/GUID-5D7F0939-58F1-40B3-AF23-7C48A6A48A6C.html
+http://ec2-54-165-89-178.compute-1.amazonaws.com/concerto/jsdoc/9569.1696/jsdoc/index.html
+
+# Load Test Creation Tutorial
+https://learn.akamai.com/en-us/webhelp/cloudtest/load-test-creation-tutorial/GUID-62380C02-79D4-405A-95DE-0F471FFE3A4F.html
+
+## Recording user scenarios
+
+### Recording Guidelines
+
+## Using the session template package wizard
+
+### Scanning a clip for values to replace
+
+
+
 
 
 
