@@ -37,5 +37,6 @@ mount a volumne on the container that maps to a directory on the host machine (e
 
 The life of a container is tied to directly a single process!
 
-### https://github.com/dotnet/dotnet-docker/tree/master/samples/aspnetapp
+## Example Repo
+https://github.com/dotnet/dotnet-docker/tree/master/samples/aspnetapp
 
