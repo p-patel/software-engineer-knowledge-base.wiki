@@ -3,6 +3,7 @@ https://www.akamai.com/uk/en/products/performance/cloudtest.jsp
 
 - https://learn.akamai.com/en-us/webhelp/cloudtest/cloudtest/GUID-4CC8340E-C278-406F-9DE2-05614E0DD10C.html
 - Architecture https://learn.akamai.com/en-us/webhelp/cloudtest/cloudtest/GUID-2F07BA57-B6C2-4951-A821-6C7ADB10CE0E.html
+- https://learn.akamai.com/en-us/webhelp/cloudtest/cloudtest/GUID-4CC8340E-C278-406F-9DE2-05614E0DD10C.html
 
 
 - Web UI Testing vs Load Test Creation
@@ -49,6 +50,10 @@ https://learn.akamai.com/en-us/webhelp/cloudtest/cloudtest/GUID-3F6185E7-B393-49
 https://learn.akamai.com/en-us/webhelp/cloudtest/cloudtest/GUID-A974C87E-F397-4391-9F72-5127DF12DC88.html
 https://learn.akamai.com/en-us/webhelp/cloudtest/cloudtest/GUID-5D7F0939-58F1-40B3-AF23-7C48A6A48A6C.html
 http://ec2-54-165-89-178.compute-1.amazonaws.com/concerto/jsdoc/9569.1696/jsdoc/index.html
+
+Parsing JSON in a script:
+https://learn.akamai.com/en-us/webhelp/cloudtest/cloudtest/GUID-5C264A2D-4C70-4FFE-AA38-C34AA4F7D37C.html
+
 
 # Load Test Creation Tutorial
 https://learn.akamai.com/en-us/webhelp/cloudtest/load-test-creation-tutorial/GUID-62380C02-79D4-405A-95DE-0F471FFE3A4F.html
