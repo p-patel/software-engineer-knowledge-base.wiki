@@ -38,7 +38,7 @@ Startup class:
 - `Configure()` - configure core HTTP pipeline by registering middleware components
 
 ## Demo - Building a Simple Middlware Pipeline
-- Define own `Configure()` method
+- Define own `Configure()` method with inline middleware components
 ```
 app.Run(async context => 
 {
@@ -53,7 +53,7 @@ app.Run(async context =>
 ## Demo - Writing a Reusable Middleware Component
 - Create a new middleware class (uses conventions)
 - add `public async Task Invoke(HttpContext context)`
-- use `app.Middleware<NewMiddlewareClass<()'` to add middleware component to the pipeline in `Startup.Configure()`
+- use `app.Middleware<NewMiddlewareClass>()'` to add middleware component to the pipeline in `Startup.Configure()`
 - Reuse middleware components across apps and abstract complex functionality into its own class
 
 ## Demo - MVC Middleware Pipeline internals
