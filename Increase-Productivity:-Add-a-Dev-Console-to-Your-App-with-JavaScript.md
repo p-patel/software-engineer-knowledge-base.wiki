@@ -1,0 +1,45 @@
+https://app.pluralsight.com/courses/535bde8a-ace7-4b40-aa90-420f52e0728d/table-of-contents
+
+# Course Overview
+
+# What Is a Dev Console?
+## Required Skills / Project Setup
+- Goal: Simple as possible implementation for great results
+- Tech Stack: HTML, CSS, JS; server e.g. Node.js, ASP.NET or any other server-side tech
+- Tools: Node.js's 'Live Server' for development `npm i -g live-server`
+- run `live-server` in dev directory and visit `localhost:8080`
+
+## Summary
+- Dev console defined and advantages outlined
+- Required skills, tech stack and tools reviewed
+
+# Design an Console Control
+## Designing a Console Control
+Steps:
+- Design the HTML markup, style the HTML using CSS, add functionality using JS
+- webcli <div> containing a <div> for the output and <input> for the cli input
+- add `spellcheck="false"` to cli input
+## Styling the Console
+- add css file for the webcli
+- monospace font: Lucida Console, Consolas, Courier New
+- webcli div:
+black, translucent bg, absolute position, bottom:0, left:0, right:0
+padding, border, box-shadow (inset)
+- webcli input
+transparent bg, no border, white/green font, margin/padding 0, `outline: none`
+- check page in main browsers during development and ensure consistent styling
+## Creating a Control with JavaScript
+- webcli.js (in ES6)
+- `class WebCLI`
+- `createElements() - build webcli HTML using JS, hide using styling and append to <body>
+- replace component in webpage with `webcli.js` reference and a js file creating instance of webcli (`new WebCLI()`)
+- add server-side checks to display webcli if user has privileges, e.g. admin user
+## Summary
+- Webcli created as js and css file
+- Design HTML, styled CSS, initialised `webcli` in admin page
+- Client-side security is UNSAFE
+
+# Adding Functiionality with JavaScript
+## Handling Events
+- see http://keycode.info for key codes
+- toggle webcli visibility (and focus on display) on keypress of (Ctrl + `)
