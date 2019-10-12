@@ -114,3 +114,9 @@ case 40: // Down
   break;
 ```
 
+- change to a Ctrl + Backquote check and the Enter, Up and Down check to within a condition which only checks for these if `self.inputEl === document.activeElement`
+
+## Graphical Output
+
+
+
