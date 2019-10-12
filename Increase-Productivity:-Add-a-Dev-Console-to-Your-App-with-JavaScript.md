@@ -56,7 +56,61 @@ showGreeting(){
 ```
 
 ## Processing Commands
+Steps:
 - process command after user presses 'Enter' key
 - record commands to implement command history using up/down keys
 - move input text to output element
-- process submitted command
+- process submitted command (likely on the server)
+
+- add
+```
+self.history = []; // Command history
+self.cmdOffset = 0; // Reverse offset into history
+```
+- add case to onKeyDown(e) for Enter key which calls `self.runCmd()`
+```
+runCmd()
+{
+  var self = this, txt = self.inputEl.value.trim();
+  self.cmdOffset = 0; // Reset history index
+  self.inputEl.value = ""; // Clear input
+  self.writeLine(txt, "cmd"); // Write cmd to output
+  if(txt === "") { return; } // If empty, stop processing
+  self.history.push(txt); // Add cmd to history
+
+  //Client command:
+  var tokens = txt.split(" "),
+      cmd = tokens[0].toUpperCase();
+  if(cmd === "CLS") { self.outputEl.innerHTML = ""; return; }
+}
+```
+
+add to css:
+```
+.webcli
+{
+  overflow: auto;
+}
+```
+
+add onKeyDown(e) case for Up and Down keys
+```
+case 38: // Up
+  if((self.history.length + self.cmdOffset) > 0)
+  {
+    self.cmdOffset--;
+    self.inputEl.value = self.history[self.history.length + self.cmdOffset];
+    e.preventDefault(); // Prevents default browser behaviour for Up keypress
+  }
+  break;
+
+case 40: // Down
+  if(self.cmdOffset < -1)
+  {
+    self.cmdOffset++;
+    self.inputEl.value = self.history[self.history.length + self.cmdOffset];
+    e.preventDefault(); // Prevents default browser behaviour for Up keypress
+  }
+  break;
+```
+
