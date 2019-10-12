@@ -42,4 +42,21 @@ transparent bg, no border, white/green font, margin/padding 0, `outline: none`
 # Adding Functiionality with JavaScript
 ## Handling Events
 - see http://keycode.info for key codes
-- toggle webcli visibility (and focus on display) on keypress of (Ctrl + `)
+- toggle webcli visibility (and focus input on display) on keypress of ``(Ctrl + `)``
+- event handler method's `this` value is the DOM object that fired the event. Define a function within the `wireEvents()` method that is called from the event handler where `var self = this'` has already been defined so `self.onEvent()` can be called on the web component class
+
+## Writing Output
+- add `scrollToBottom()`, `newLine()` and `writeLine()`, `writeHTML()` methods web component class
+usage:
+```
+showGreeting(){
+  this.writeLine("Web CLI [Version 0.0.1]", "cmd");
+  this.newLine();
+}
+```
+
+## Processing Commands
+- process command after user presses 'Enter' key
+- record commands to implement command history using up/down keys
+- move input text to output element
+- process submitted command
