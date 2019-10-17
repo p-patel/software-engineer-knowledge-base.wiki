@@ -117,6 +117,5 @@ case 40: // Down
 - change to a Ctrl + Backquote check and the Enter, Up and Down check to within a condition which only checks for these if `self.inputEl === document.activeElement`
 
 ## Graphical Output
-
-
+- As the output element is a `<div>` element command output is not limited to text.  It could be for example images, SVG, video, iframe etc. If text meets needs, keep things simple (to minimise development time)!
 
