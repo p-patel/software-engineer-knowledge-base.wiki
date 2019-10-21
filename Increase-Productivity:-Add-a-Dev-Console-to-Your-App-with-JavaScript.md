@@ -119,3 +119,14 @@ case 40: // Down
 ## Graphical Output
 - As the output element is a `<div>` element command output is not limited to text.  It could be for example images, SVG, video, iframe etc. If text meets needs, keep things simple (to minimise development time)!
 
+# Making a Responsive Server with Node.js and ASP.NET
+## Processing Commands - Node.js
+- use regex to parse command arg
+- scriptular.com
+
+## Processing Commands - ASP.NET
+
+
+# Further Enhancements
+## Implementing Help
+- 
