@@ -41,7 +41,26 @@ https://app.pluralsight.com/courses/03bd1447-905b-415c-8e57-bdd08853ab34/table-o
 >> Define Service Contract, define Data Contracts and implement Service class
 
 ## Demo: Service Contracts
+> **What type of VS.NET project is used to create a WCF Service library?**
+>> A WCF Service Library - lol
+- WCF is an attribute-centric (declarative) programming model
+- `ServiceContract`, `OperationContract` attributes
 
+## Demo: Data Contracts
+> **How do you define complex type service operation parameters and return types?**
+>> As Data Contracts using Entities (aka custom .NET types that expose properties)
+- `DataContract`, `DataMember` attributes
+> **How do you define an implicit data contract and what is the limitation of this approach?**
+>> Define a public class with public properties (no attributes required).  This is easier to define, however you have less control at the 'over-the-wire' level
+
+## Demo: Service Implementation
+> **What is a service?**
+>> A service is just a class that implements an interface
+- Instancing lifetime of WCF service modes:
+  - (Default) "Session-ful" Instance maintained while the client proxy is still communicating with the server side
+  - "Per call" New instance is created for each call. More suitable for a scalable (stateless) distributed system, avoiding holding onto state in the service on a per-client basis. 
+  - Add attribute `[ServiceBehavior(InstanceContextMode=InstanceContextMode."PerCall|PerSession|Single")]`
+- Operations can be wrapped in a transaction declaratively using `[OperationBehaviour(TransactionScopeRequired=true)]`.  Continuing WCF's declarative model, this will commit the transaction if the operation completes normally and rollback the transaction if the operation exits abnormally (i.e. an exception). Useful in operations that call an EF context's `SaveChanges()` which involves multiple queries and saving records to multiple tables.
 
 
 ## Summary
