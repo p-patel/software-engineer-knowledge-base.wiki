@@ -68,4 +68,4 @@ https://app.pluralsight.com/courses/03bd1447-905b-415c-8e57-bdd08853ab34/table-o
 - define data contracts for operation parameters and return types (usually simple entities to go across the wire)
 - define service implementation class
 
-
+- Expose advanced aspects of services with other properties of the attributes discussed
