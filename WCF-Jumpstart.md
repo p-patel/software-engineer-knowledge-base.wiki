@@ -34,3 +34,19 @@ https://app.pluralsight.com/courses/03bd1447-905b-415c-8e57-bdd08853ab34/table-o
 >> They configure aspects of the communication pipe shared with the client
 
 
+# Implementing Services
+## Service Implementation Overview
+- Create a WCF Service library project (a client project is also useful in the solution)
+> **What are the high level steps to implementing a WCF Service?**
+>> Define Service Contract, define Data Contracts and implement Service class
+
+## Demo: Service Contracts
+
+
+
+## Summary
+- define service using an annotated interface (ServiceContract, OperationContract)
+- define data contracts for operation parameters and return types (usually simple entities to go across the wire)
+- define service implementation class
+
+
