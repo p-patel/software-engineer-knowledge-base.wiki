@@ -91,5 +91,14 @@ https://app.pluralsight.com/courses/03bd1447-905b-415c-8e57-bdd08853ab34/table-o
 >> 3. WCF Service Library (for quick debugging / smoke testing)
 
 ## Demo: Configuring Endpoints
-> **What elements are defined in the app.config file to configure an endpoint?**
->> Emmet: system[serviceModel]>services>service[name]>endpoint*2[address binding contract]
+> **What app.config elements are defined to configure an endpoint?**
+>> Emmet (kinda): 'system.serviceModel'>services>service[name]>endpoint*2[address binding contract]
+
+## Demo: Configuring Behaviours
+> **What app.config elements are defined to configure service behaviour?**
+>> Emmet (kinda): 'system.serviceModel'>behaviors>serviceBehaviors>behavior>serviceDebug[includeExceptionDetailInFaults="true"]+serviceMetadata[httpGetEnabled="true"]
+
+## Demo: Configuring Bindings
+> **What app.config elements are defined to configure bindings?**
+>> Emmet: bindings>(basicHttpBinding>binding[maxReceivedMessageSize="2147483647" maxBufferSize="2147483647"]>readerQuotas[maxArrayLength="2147483647" maxStringContentLength="2147483647"])+netTcpBinding>binding[maxReceivedMessageSize="2147483647" maxBufferSize="2147483647"]>readerQuotas[maxArrayLength="2147483647" maxStringContentLength="2147483647"]
+
