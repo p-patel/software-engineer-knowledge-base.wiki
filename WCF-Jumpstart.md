@@ -10,7 +10,7 @@ https://app.pluralsight.com/courses/03bd1447-905b-415c-8e57-bdd08853ab34/table-o
 - Debugging also starts up 'WCFTestClient.exe' by setting the Start Options | Command Line arguments
 
 
-## Demo: Heelo WCF Client
+## Demo: Hello WCF Client
 - Use Add | Service Reference to create client proxy
 
 ## Demo: Service App Solution Tour
@@ -69,3 +69,27 @@ https://app.pluralsight.com/courses/03bd1447-905b-415c-8e57-bdd08853ab34/table-o
 - define service implementation class
 
 - Expose advanced aspects of services with other properties of the attributes discussed
+
+# Hosting Services
+## Introduction
+- Hosting involves significant configuration
+> ** What are the WCF hosting options?**
+>> WCF service library hosting, self hosting and IIS hosting 
+
+## Service Hosting Overview
+- Services need to run in a host process
+> **What does the service host need to do?**
+>> 1. Listen for incoming messages, instantiate the service class and dispatch calls to the appropriate methods in the instance.
+>> 2. The service host also configures the protocols the service will be available on and the configuration of the individual endpoints (their behaviours and bindings)
+- Self Host
+- IIS Host - supports HTTP by default defined through an ASP.NET web app project, can handle other protocols such as NetTCP for Sockets, MSMQ and Named Pipes by using Windows Process Activation Service (WAS) 
+- WCF Service Library
+
+> **What are the three WCF hosting options?**
+>> 1. Self Host in any .NET process (but typically a Windows service or console app)
+>> 2. IIS Host
+>> 3. WCF Service Library (for quick debugging / smoke testing)
+
+## Demo: Configuring Endpoints
+> **What elements are defined in the app.config file to configure an endpoint?**
+>> Emmet: system[serviceModel]>services>service[name]>endpoint*2[address binding contract]
