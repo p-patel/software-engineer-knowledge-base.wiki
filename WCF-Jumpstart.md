@@ -101,4 +101,13 @@ https://app.pluralsight.com/courses/03bd1447-905b-415c-8e57-bdd08853ab34/table-o
 ## Demo: Configuring Bindings
 > **What app.config elements are defined to configure bindings?**
 >> Emmet: bindings>(basicHttpBinding>binding[maxReceivedMessageSize="2147483647" maxBufferSize="2147483647"]>readerQuotas[maxArrayLength="2147483647" maxStringContentLength="2147483647"])+netTcpBinding>binding[maxReceivedMessageSize="2147483647" maxBufferSize="2147483647"]>readerQuotas[maxArrayLength="2147483647" maxStringContentLength="2147483647"]
+- There are dozens of other binding configuration properties
+
+## Demo: Hosting in WCF Service Library
+- Add connectionString to app.config for db access
+- Ensure 'Start WCF Service Host' option is selected in project setting and 'Start Options' | 'Command line arguments' is set to '/client: "WcfTestClient.exe"'
+- Ensure VS.NET is running as Administrator and then run the WCF project
+
+## Demo: Hosting in Console App (Self Hosting 1)
+- Console app hosting is convenient for debugging
 
