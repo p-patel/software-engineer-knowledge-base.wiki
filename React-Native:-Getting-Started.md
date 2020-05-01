@@ -82,4 +82,4 @@ https://app.pluralsight.com/library/courses/react-native-getting-started/
 - Create a simple `EventList` component that contains a Text component
 
 ## Binding to a List
-- 
+- import React Native components from `react-native` module
