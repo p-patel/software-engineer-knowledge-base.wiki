@@ -1,3 +1,5 @@
+https://app.pluralsight.com/library/courses/react-native-getting-started/
+
 # Course Overview
 - Setting up your environment
 - Running and debugging and app
